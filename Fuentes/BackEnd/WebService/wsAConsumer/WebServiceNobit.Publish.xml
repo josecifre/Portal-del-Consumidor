@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<publishData>
+  <publishProfile publishUrl="C:\Users\Mayte\TresBits\Desarrollos\NekenApp\webService\Temp" deleteExistingFiles="True" ftpAnonymousLogin="False" ftpPassiveMode="True" msdeploySite="" msdeploySiteID="" msdeployRemoteSitePhysicalPath="" msdeployAllowUntrustedCertificate="False" msdeploySkipExtraFilesOnServer="True" msdeployMarkAsApp="False" profileName="Perfil1" publishMethod="FileSystem" replaceMatchingFiles="False" userName="" savePWD="False" userPWD="" SelectedForPublish="True">
+    <file relUrl="bin/PushSharp.Android.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/PushSharp.Google.Chrome.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/net.lleida.sms.dll" publishTime="10/23/2015 16:02:22" />
+    <file relUrl="bin/System.IO.xml" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="WebServiceNobit.svc" publishTime="04/09/2014 19:05:58" />
+    <file relUrl="bin/System.Net.Http.WebRequest.xml" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/WebServiceNobit.pdb" publishTime="02/23/2017 12:15:55" />
+    <file relUrl="bin/System.Net.Http.Extensions.xml" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/System.Net.Http.Primitives.xml" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/System.Net.Http.dll" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/System.Net.Http.Primitives.dll" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/PushSharp.Windows.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/Newtonsoft.Json.xml" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/WebServiceNobit.xml" publishTime="02/23/2017 12:15:55" />
+    <file relUrl="bin/PushSharp.WindowsPhone.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/PushSharp.Core.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="packages.config" publishTime="07/09/2015 12:01:16" />
+    <file relUrl="bin/WebServiceNobit.dll" publishTime="02/23/2017 12:15:55" />
+    <file relUrl="bin/Newtonsoft.Json.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/System.IO.dll" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/PushSharp.Amazon.Adm.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/PushSharp.Blackberry.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/System.Net.Http.WebRequest.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/PushSharp.FirefoxOS.dll" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="bin/System.Threading.Tasks.dll" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/Microsoft.Web.Services2.dll" publishTime="04/05/2013 12:19:16" />
+    <file relUrl="bin/System.Runtime.xml" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/System.Net.Http.xml" publishTime="02/29/2016 16:46:11" />
+    <file relUrl="Web.config" publishTime="02/23/2017 12:16:04" />
+    <file relUrl="bin/System.Net.Http.Extensions.dll" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/System.Runtime.dll" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/System.Threading.Tasks.xml" publishTime="02/29/2016 16:46:10" />
+    <file relUrl="bin/PushSharp.Apple.dll" publishTime="02/29/2016 16:46:11" />
+  </publishProfile>
+</publishData>

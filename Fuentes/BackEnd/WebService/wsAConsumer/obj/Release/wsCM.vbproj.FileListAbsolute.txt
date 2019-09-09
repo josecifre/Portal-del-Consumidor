@@ -1,0 +1,16 @@
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\wsCM.dll.config
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\wsCM.dll
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\wsCM.pdb
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\wsCM.xml
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\Newtonsoft.Json.dll
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\System.Net.Http.Primitives.dll
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\Newtonsoft.Json.xml
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\bin\System.Net.Http.Primitives.xml
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.vbproj.App.config
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.Resources.resources
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.vbproj.GenerateResource.Cache
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.dll.licenses
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.vbproj.CoreCompileInputs.cache
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.dll
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.xml
+D:\RepositorioGit\ConsumolabManagement\fuentes\BackEnd_CM\WebService\wsCM\obj\Release\wsCM.pdb

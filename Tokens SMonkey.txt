@@ -1,0 +1,12 @@
+App Nickname
+ainia
+
+client_id
+tqyhkq2fT3iAbFmrGeyQNw
+
+secret
+59388680934597009116577732574720609741
+
+
+access token
+ZcKWsop3BlSFru95Isyko7OExpHCusajPmZt0srmzZAobLqPe4KwrsqafnnZ.DXac9Z41UWliY4l3O2kre52CkEKHnMfjh7oa6V9b9cS8BfUUvSgWcNeeuHrLnfXoPjr 

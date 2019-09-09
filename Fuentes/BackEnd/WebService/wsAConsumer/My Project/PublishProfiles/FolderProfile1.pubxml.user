@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Este archivo se usa en el proceso de publicación y empaquetado del proyecto web. Para personalizar el comportamiento de este proceso,
+edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 para obtener más información. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TimeStampOfAssociatedLegacyPublishXmlFile />
+    <_PublishTargetUrl>D:\PublicarWebService</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/DevExpress.Data.v13.1.dll">
+      <publishTime>07/14/2014 20:50:41</publishTime>
+    </File>
+    <File Include="bin/DevExpress.Printing.v13.1.Core.dll">
+      <publishTime>07/15/2014 17:02:34</publishTime>
+    </File>
+    <File Include="bin/net.lleida.sms.dll">
+      <publishTime>10/23/2015 16:02:22</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>03/24/2018 17:44:14</publishTime>
+    </File>
+    <File Include="bin/PushSharp.Amazon.Adm.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.Android.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.Apple.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.Blackberry.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.Core.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.FirefoxOS.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.Google.Chrome.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.Windows.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/PushSharp.WindowsPhone.dll">
+      <publishTime>02/29/2016 16:46:12</publishTime>
+    </File>
+    <File Include="bin/System.Net.Http.dll">
+      <publishTime>02/29/2016 16:46:10</publishTime>
+    </File>
+    <File Include="bin/System.Net.Http.Extensions.dll">
+      <publishTime>02/29/2016 16:46:10</publishTime>
+    </File>
+    <File Include="bin/System.Net.Http.Formatting.dll">
+      <publishTime>05/01/2018 15:21:52</publishTime>
+    </File>
+    <File Include="bin/System.Net.Http.Primitives.dll">
+      <publishTime>02/29/2016 16:46:10</publishTime>
+    </File>
+    <File Include="bin/System.Web.Http.dll">
+      <publishTime>05/01/2018 15:22:16</publishTime>
+    </File>
+    <File Include="bin/WebServiceFocus360.dll">
+      <publishTime>04/29/2018 18:23:11</publishTime>
+    </File>
+    <File Include="bin/WebServiceFocus360.pdb">
+      <publishTime>04/29/2018 18:23:11</publishTime>
+    </File>
+    <File Include="bin/WebServiceFocus360.xml">
+      <publishTime>04/29/2018 18:23:11</publishTime>
+    </File>
+    <File Include="bin/wsCM.dll">
+      <publishTime>07/11/2018 22:13:56</publishTime>
+    </File>
+    <File Include="bin/wsCM.pdb">
+      <publishTime>07/11/2018 22:13:56</publishTime>
+    </File>
+    <File Include="bin/wsCM.xml">
+      <publishTime>07/11/2018 22:13:56</publishTime>
+    </File>
+    <File Include="bin/wsPortalEmpleado.dll">
+      <publishTime>08/28/2018 15:02:44</publishTime>
+    </File>
+    <File Include="bin/wsPortalEmpleado.pdb">
+      <publishTime>08/28/2018 15:02:44</publishTime>
+    </File>
+    <File Include="bin/wsPortalEmpleado.xml">
+      <publishTime>08/28/2018 15:02:43</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>08/28/2018 09:12:23</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>07/11/2018 21:32:45</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>08/28/2018 15:02:44</publishTime>
+    </File>
+    <File Include="WebServiceFocus360.svc">
+      <publishTime>04/23/2018 12:27:04</publishTime>
+    </File>
+    <File Include="wsCM.svc">
+      <publishTime>05/05/2018 17:50:51</publishTime>
+    </File>
+    <File Include="wsPortalEmpleado.svc">
+      <publishTime>08/28/2018 09:12:48</publishTime>
+    </File>
+  </ItemGroup>
+</Project>
