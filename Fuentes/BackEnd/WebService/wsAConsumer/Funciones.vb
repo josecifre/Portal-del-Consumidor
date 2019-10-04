@@ -416,7 +416,7 @@ Module Funciones
             Return CInt(svcCredentials(0))
 
         Catch ex As Exception
-            Return ""
+            Return 0
         End Try
 
     End Function

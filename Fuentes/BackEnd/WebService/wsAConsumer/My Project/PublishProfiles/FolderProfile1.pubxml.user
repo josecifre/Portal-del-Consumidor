@@ -72,6 +72,15 @@ edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 
     <File Include="bin/WebServiceFocus360.xml">
       <publishTime>04/29/2018 18:23:11</publishTime>
     </File>
+    <File Include="bin/wsAConsumer.dll">
+      <publishTime>09/24/2019 12:04:15</publishTime>
+    </File>
+    <File Include="bin/wsAConsumer.pdb">
+      <publishTime>09/24/2019 12:04:15</publishTime>
+    </File>
+    <File Include="bin/wsAConsumer.xml">
+      <publishTime>09/24/2019 12:04:15</publishTime>
+    </File>
     <File Include="bin/wsCM.dll">
       <publishTime>07/11/2018 22:13:56</publishTime>
     </File>
@@ -91,16 +100,19 @@ edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 
       <publishTime>08/28/2018 15:02:43</publishTime>
     </File>
     <File Include="Global.asax">
-      <publishTime>08/28/2018 09:12:23</publishTime>
+      <publishTime>03/28/2019 18:21:18</publishTime>
     </File>
     <File Include="packages.config">
       <publishTime>07/11/2018 21:32:45</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>08/28/2018 15:02:44</publishTime>
+      <publishTime>09/24/2019 12:04:16</publishTime>
     </File>
     <File Include="WebServiceFocus360.svc">
       <publishTime>04/23/2018 12:27:04</publishTime>
+    </File>
+    <File Include="wsAConsumer.svc">
+      <publishTime>03/28/2019 18:22:30</publishTime>
     </File>
     <File Include="wsCM.svc">
       <publishTime>05/05/2018 17:50:51</publishTime>

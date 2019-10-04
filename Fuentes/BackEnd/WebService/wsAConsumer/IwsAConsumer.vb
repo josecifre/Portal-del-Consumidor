@@ -34,6 +34,15 @@ Public Interface IwsAConsumer
     <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
     Function CambiarRutaA213_229_136_118() As String
 
+    <OperationContract()>
+    <FaultContract(GetType(clResultado))>
+    <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
+    Function ObtenerEstadoBaja() As clResultado
+
+    <OperationContract()>
+    <FaultContract(GetType(clResultado))>
+    <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
+    Function CerrarSesion(ByVal RegistrationID As String) As clResultado
 
     <OperationContract()>
     <FaultContract(GetType(clResultado))>
@@ -169,7 +178,7 @@ Public Interface IwsAConsumer
     <OperationContract()>
     <FaultContract(GetType(clResultado))>
     <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
-    Function ObtenerToken(Usuario As String, Pass As String) As clDatosValidacion
+    Function ObtenerToken(Usuario As String, Pass As String, Origen As String) As clDatosValidacion
 
     <OperationContract()>
     <FaultContract(GetType(clResultado))>
@@ -192,11 +201,6 @@ Public Interface IwsAConsumer
     <FaultContract(GetType(clResultado))>
     <WebInvoke(Method:="POST", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
     Function AltaDispositivo(ByVal DatosDispositivo As clDatosDispositivo) As clResultado
-
-    <OperationContract()>
-    <FaultContract(GetType(clResultado))>
-    <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
-    Function ExisteDispositivoAConsumer(ByVal PlayerID As String) As clResultado
 
     <OperationContract()>
     <FaultContract(GetType(clResultado))>
@@ -446,6 +450,8 @@ Public Class clDatosDispositivo
 
     <DataMember()>
     Public Property Plataforma As String
+
+
 
 End Class
 

@@ -1,1 +1,0 @@
-﻿<%@ ServiceHost Language="VB" Debug="true" Service="wsPortalEmpleado.wsPortalEmpleado" CodeBehind="wsPortalEmpleado.svc.vb" %>

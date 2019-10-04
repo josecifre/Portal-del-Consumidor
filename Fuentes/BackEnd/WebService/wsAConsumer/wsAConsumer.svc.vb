@@ -65,7 +65,7 @@ Public Class wsAConsumer
     '        EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
     '        clResul.Codigo = GL_CodigoErrorGeneral
-    '        clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+    '        clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
     '        EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -110,7 +110,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -155,7 +155,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -221,7 +221,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -292,7 +292,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -360,7 +360,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -426,7 +426,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -476,7 +476,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -542,7 +542,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -612,7 +612,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -699,7 +699,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -747,6 +747,7 @@ Public Class wsAConsumer
 
             Dim SoyAinia As Boolean = False
 
+            Dim Origen As String = "WEB"
 
             IdEmpresa = ObtenerIdEmpresa()
 
@@ -793,10 +794,10 @@ Public Class wsAConsumer
                 sel = "DELETE FROM " & TablaUsuToken & " WHERE IdUsu = " & Id
                 bd.Execute(sel,,, False)
                 Token = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(Id.ToString & ":" & IdEmpresa.ToString & ":" & Microsoft.VisualBasic.Format(Now, "yyyyMMddHHmmssffff")))
-                sel = "INSERT INTO " & TablaUsuToken & " (IdUsu, Token, FinToken) VALUES (" & Id & ",'" & Funciones.pf_ReplaceComillas(Token) & "', '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "')"
+                sel = "INSERT INTO " & TablaUsuToken & " (IdUsu, Token, FinToken,Origen) VALUES (" & Id & ",'" & Funciones.pf_ReplaceComillas(Token) & "', '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "','" & Origen & "')"
                 bd.Execute(sel,,, False)
             Else
-                sel = "UPDATE " & TablaUsuToken & " SET FinToken = '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "' WHERE IdUsu = " & Id & " AND Token = '" & Token & "'"
+                sel = "UPDATE " & TablaUsuToken & " SET FinToken = '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "', Origen = '" & Origen & "' WHERE IdUsu = " & Id & " AND Token = '" & Token & "'"
                 bd.Execute(sel,,, False)
             End If
 
@@ -835,7 +836,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -845,7 +846,7 @@ Public Class wsAConsumer
         End Try
 
     End Function
-    Public Function ObtenerToken(Usuario As String, Pass As String) As clDatosValidacion Implements IwsAConsumer.ObtenerToken
+    Public Function ObtenerToken(Usuario As String, Pass As String, Origen As String) As clDatosValidacion Implements IwsAConsumer.ObtenerToken
 
 
         Dim clResul As New clResultado
@@ -858,7 +859,9 @@ Public Class wsAConsumer
 
 
         Try
-
+            If IsNothing(Origen) Then
+                Origen = ""
+            End If
             Dim SoyAinia As Boolean = False
             '  IdUsuarioAccede = ObtenerIdUsuario()
             IdUsuarioAccede = 0
@@ -906,10 +909,10 @@ Public Class wsAConsumer
                 sel = "DELETE FROM " & TablaUsuToken & " WHERE IdUsu = " & Id
                 bd.Execute(sel,,, False)
                 Token = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(Id.ToString & ":" & IdEmpresa.ToString & ":" & Microsoft.VisualBasic.Format(Now, "yyyyMMddHHmmssffff")))
-                sel = "INSERT INTO " & TablaUsuToken & " (IdUsu, Token, FinToken) VALUES (" & Id & ",'" & Funciones.pf_ReplaceComillas(Token) & "', '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "')"
+                sel = "INSERT INTO " & TablaUsuToken & " (IdUsu, Token, FinToken,Origen) VALUES (" & Id & ",'" & Funciones.pf_ReplaceComillas(Token) & "', '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "','" & Origen & "')"
                 bd.Execute(sel,,, False)
             Else
-                sel = "UPDATE " & TablaUsuToken & " SET FinToken = '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "' WHERE IdUsu = " & Id & " AND Token = '" & Token & "'"
+                sel = "UPDATE " & TablaUsuToken & " SET FinToken = '" & Microsoft.VisualBasic.Format(DateAdd(DateInterval.Minute, MinutosToken, Now), "yyyyMMdd HH:mm:ss") & "', Origen = '" & Origen & "' WHERE IdUsu = " & Id & " AND Token = '" & Token & "'"
                 bd.Execute(sel,,, False)
             End If
 
@@ -953,7 +956,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1028,7 +1031,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1071,7 +1074,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1125,7 +1128,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1187,7 +1190,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1259,7 +1262,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1340,7 +1343,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1409,7 +1412,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1482,7 +1485,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1545,7 +1548,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1567,7 +1570,11 @@ Public Class wsAConsumer
         Try
             Configurar()
             bd = New BaseDatos
-
+            If Not validar_Mail(InfoConsumidor.Email) Then
+                clResul.Codigo = -1
+                clResul.Mensaje = "El email no es válido"
+                Return clResul
+            End If
             sel = "SELECT COUNT(*) FROM Consumidores WHERE UPPER(EMAIL) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
             Dim Cuantos As Integer
             Cuantos = bd.Execute(sel, False,, False)
@@ -1581,22 +1588,22 @@ Public Class wsAConsumer
 
                 sel = "INSERT INTO ConsumidoresPteRegistroPerdidos (" &
                     " Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB,Codigo)  " &
-                    " SELECT Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB ,Codigo FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'"
+                    " SELECT Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB ,Codigo FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
                 bd.Execute(sel,  , , False)
 
-                sel = "DELETE FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'"
+                sel = "DELETE FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
                 bd.Execute(sel,  , , False)
 
                 sel = "INSERT INTO ConsumidoresPteRegistro (" &
            " Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB,Codigo) VALUES " &
-           "('" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'" &
+           "('" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'" &
            ",'" & Funciones.pf_ReplaceComillas(Encriptacion.Encriptar(InfoConsumidor.Pass.Trim, "LAMBDAPI")) & "'" &
            ", GETDATE(),1 ,NULL ,'','WEB','' " &
            ")"
                 bd.Execute(sel,  , , False)
 
                 Dim FechaAlta As Date
-                sel = "SELECT DATEADD (HOUR,48 ,Fecha) FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'"
+                sel = "SELECT DATEADD (HOUR,48 ,Fecha) FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
                 FechaAlta = bd.Execute(sel, False)
 
                 bd.CerrarBD()
@@ -1660,7 +1667,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1683,6 +1690,13 @@ Public Class wsAConsumer
         Dim bd As BaseDatos
 
         Try
+
+            If Not validar_Mail(InfoConsumidor.Email) Then
+                clResul.Codigo = -1
+                clResul.Mensaje = "El email no es válido"
+                Return clResul
+            End If
+
             Configurar()
             bd = New BaseDatos
 
@@ -1711,12 +1725,26 @@ Public Class wsAConsumer
 
 
                 If Not IsNothing(InfoConsumidor.NIF) AndAlso InfoConsumidor.NIF <> "" Then
-                    If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+                    Try
+                        If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+                            clResul.Codigo = -1
+                            clResul.Mensaje = "El DNI no es correcto"
+                            bd.CerrarBD()
+                            Return clResul
+                        End If
+                    Catch ex As Exception
+
                         clResul.Codigo = -1
-                        clResul.Mensaje = "El DNI no es correcto"
+                        If InfoConsumidor.NIF.Length < 9 Then
+                            clResul.Mensaje = "El DNI no es correcto"
+                        Else
+                            clResul.Mensaje = "El DNI no es correcto. Asegúrsese de que no falta ningún dígito"
+                        End If
+
                         bd.CerrarBD()
                         Return clResul
-                    End If
+                    End Try
+
                 End If
 
 
@@ -1744,29 +1772,26 @@ Public Class wsAConsumer
 
                 sel = "INSERT INTO ConsumidoresPteRegistroPerdidos (" &
                     " Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB,Codigo)  " &
-                    " SELECT Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB,Codigo FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'"
+                    " SELECT Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB,Codigo FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
                 bd.Execute(sel,  , , False)
 
-                sel = "DELETE FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'"
+                sel = "DELETE FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
                 bd.Execute(sel,  , , False)
 
-                sel = "DELETE FROM ConsumidoresPendienteRegistroAPP WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'"
+                sel = "DELETE FROM ConsumidoresPendienteRegistroAPP WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
                 bd.Execute(sel,  , , False)
 
                 Dim Codigo As String = ObtenerNumeroAleatorio(4)
 
                 sel = "INSERT INTO ConsumidoresPteRegistro (" &
                        " Email,Pass,Fecha,PendienteCompletarRegistro, FechaAltaDefinitiva, TokenTemporal,APP_WEB,Codigo) VALUES " &
-                       "('" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'" &
+                       "('" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'" &
                        ",'" & Funciones.pf_ReplaceComillas(Encriptacion.Encriptar(InfoConsumidor.ClaveAPP.Trim, "LAMBDAPI")) & "'" &
                        ", GETDATE(),1 ,NULL ,'','APP', '" & Codigo & "' " &
                        ")"
                 bd.Execute(sel,  , , False)
 
-                Dim Id As Integer
-                sel = "SELECT MAX(Id) FROM ConsumidoresPteRegistro WHERE Email = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'"
-                EscribirEnControl("sel error id " & sel)
-                Id = bd.Execute(sel, False,, False)
+
 
 
                 InfoConsumidor.Ciudad = InfoConsumidor.Provincia
@@ -1784,6 +1809,10 @@ Public Class wsAConsumer
                 If IsNothing(InfoConsumidor.Apellido2) Then
                     InfoConsumidor.Apellido2 = ""
                 End If
+
+                Dim Id As Integer
+                sel = "SELECT MAX(Id) FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
+                Id = bd.Execute(sel, False,, False)
 
                 sel = "INSERT INTO ConsumidoresPendienteRegistroAPP (" &
            " [Contador],FechaDeInscripcion, [Ciudad], [Nombre], Apellido1, Apellido2, [NIF], [Sexo], [FechaDeNacimiento], [Nacionalidad] " &
@@ -1858,7 +1887,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -1894,7 +1923,7 @@ Public Class wsAConsumer
 
             If Cuantos > 0 Then
                 sel = "SELECT Codigo FROM ConsumidoresPteRegistro " & Where
-                Dim CodigoEnBd As String = bd.Execute(sel, False,, False)
+                Dim CodigoEnBd As String = bd.Execute(sel, False, "", False)
                 If Codigo.Trim = CodigoEnBd Then
                     clResul.Codigo = 0
                     clResul.Mensaje = "Código correcto"
@@ -1906,7 +1935,7 @@ Public Class wsAConsumer
                 End If
 
                 sel = "SELECT Id FROM ConsumidoresPteRegistro " & Where
-                Dim Id As Integer = bd.Execute(sel, False,, False)
+                Dim Id As Integer = bd.Execute(sel, False, 0, False)
 
 
 
@@ -1916,11 +1945,12 @@ Public Class wsAConsumer
                 bd.LlenarDataSet(sel, "T")
                 Dim dt As DataTable = bd.ds.Tables(0)
 
-
-
-
-
-
+                If dt.Rows.Count = 0 Then
+                    clResul.Codigo = -3
+                    clResul.Mensaje = "Hubo un error en el proceso de alta. Por favor, vuelva a registrarse."
+                    bd.CerrarBD()
+                    Return clResul
+                End If
 
                 InfoConsumidor.AceptaPoliticaPrivacidad = True
                 InfoConsumidor.AceptaUsuDatosEncuestas = True
@@ -1988,12 +2018,26 @@ Public Class wsAConsumer
 
 
                 If Not IsNothing(InfoConsumidor.NIF) AndAlso InfoConsumidor.NIF <> "" Then
-                    If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+
+                    Try
+                        If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+                            clResul.Codigo = -1
+                            clResul.Mensaje = "El DNI no es correcto"
+                            bd.CerrarBD()
+                            Return clResul
+                        End If
+                    Catch ex As Exception
+
                         clResul.Codigo = -1
-                        clResul.Mensaje = "El DNI no es correcto"
+                        If InfoConsumidor.NIF.Length < 9 Then
+                            clResul.Mensaje = "El DNI no es correcto"
+                        Else
+                            clResul.Mensaje = "El DNI no es correcto. Asegúrsese de que no falta ningún dígito"
+                        End If
+
                         bd.CerrarBD()
                         Return clResul
-                    End If
+                    End Try
                 End If
 
                 If IsNothing(InfoConsumidor.IBAN) Then
@@ -2043,7 +2087,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -2259,12 +2303,13 @@ Public Class wsAConsumer
 
         Catch ex As Exception
 
+
             Dim NombreFuncion As String = ObtenerNombreFuncion()
 
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -2276,6 +2321,46 @@ Public Class wsAConsumer
 
 
     End Function
+
+    Private Function ObtenerTexotOrigen()
+        Dim Token As String = ""
+        Dim Origen As String = ""
+        Dim VersionApp As String = ""
+        Dim Plataforma As String = ""
+        Dim TextoOrigenTotal As String = ""
+        Dim bd As BaseDatos
+
+        Dim IdUsuarioAccede As Integer
+
+        Try
+            Dim Sel As String
+            bd = New BaseDatos
+            Token = WebOperationContext.Current.IncomingRequest.Headers("Authorization")
+            If Not IsNothing(Token) AndAlso Token.Length > 6 Then
+                Token = Token.Substring(6)
+            Else
+                Token = ""
+            End If
+
+            Sel = "SELECT Origen FROM UsuToken WHERE Token = '" & Token & "'"
+            Origen = bd.Execute(Sel, False, "", False)
+            IdUsuarioAccede = ObtenerIdUsuario()
+            If Origen = "APP" Then
+                Sel = "SELECT VersionApp FROM DipositivosConAConsumer WHERE ContadorConsumidor = " & IdUsuarioAccede
+                VersionApp = bd.Execute(Sel, False, "", False)
+                Sel = "SELECT Plataforma FROM DipositivosConAConsumer WHERE ContadorConsumidor = " & IdUsuarioAccede
+                Plataforma = bd.Execute(Sel, False, "", False)
+            End If
+
+            TextoOrigenTotal = "Token: " & Token & " - Origen: " & Origen & " - VersionApp: " & VersionApp & " - Plataforma: " & Plataforma
+
+        Catch ex2 As Exception
+            TextoOrigenTotal = "Token: " & Token & " - Origen: " & Origen & " - VersionApp: " & VersionApp & " - Plataforma: " & Plataforma & "Error ObtenerTexotOrigen. " & ex2.Message
+        End Try
+
+        Return TextoOrigenTotal
+    End Function
+
     Public Function ModificarConsumidor(ByVal InfoConsumidor As clInfoConsumidor) As clResultado Implements IwsAConsumer.ModificarConsumidor
 
         ' EscribirEnControl("InfoConsumidor.MesDeNacimiento.ToString " & InfoConsumidor.MesDeNacimiento.ToString)
@@ -2315,11 +2400,25 @@ Public Class wsAConsumer
 
             Notas = "4. strFechaNacimiento : " & strFechaNacimiento & " Consumidor : " & InfoConsumidor.Nombre & " Contador : " & InfoConsumidor.Contador
             If Not IsNothing(InfoConsumidor.NIF) AndAlso InfoConsumidor.NIF <> "" Then
-                If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+
+
+                Try
+                    If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+                        clResul.Codigo = -1
+                        clResul.Mensaje = "El DNI no es correcto"
+                        Return clResul
+                    End If
+                Catch ex As Exception
+
                     clResul.Codigo = -1
-                    clResul.Mensaje = "El DNI no es correcto"
+                    If InfoConsumidor.NIF.Length < 9 Then
+                        clResul.Mensaje = "El DNI no es correcto"
+                    Else
+                        clResul.Mensaje = "El DNI no es correcto. Asegúrsese de que no falta ningún dígito"
+                    End If
+
                     Return clResul
-                End If
+                End Try
             End If
 
 
@@ -2401,16 +2500,16 @@ Public Class wsAConsumer
 
             'If InfoConsumidor.ComoNosHasConocido.ToUpper.Contains("CAMPAÑA") Then
             '    sel = "INSERT INTO Campanas (Fecha, ContadorConsumidor,Campana) VALUES (GETDATE()," & InfoConsumidor.Contador & ", '" & Funciones.pf_ReplaceComillas(InfoConsumidor.ComoNosHasConocido.ToUpper) & "')"
-            '    bd.Execute(sel, , False)
+            '    bd.Execute(Sel,,, False)
 
             '    sel = "UPDATE ConsumidoresValidacionEmail SET Valido = 'SI', ComoActualiza = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.ComoNosHasConocido.ToUpper) & "' WHERE ContadorConsumidor = " & InfoConsumidor.Contador
-            '    bd.Execute(sel, , False)
+            '    bd.Execute(Sel,,, False)
             'Else
             '    TrozoConocido = ", ComoNosHasConocido = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.ComoNosHasConocido.ToUpper) & "'"
             '    TrozoActualizacionWeb = ", FechaActualizacionDatosWeb  = GETDATE()"
 
             '    sel = "UPDATE ConsumidoresValidacionEmail SET Valido = 'SI', ComoActualiza = 'WEB' WHERE ContadorConsumidor = " & InfoConsumidor.Contador
-            '    bd.Execute(sel, , False)
+            '    bd.Execute(Sel,,, False)
 
             'End If
             If IsNothing(InfoConsumidor.Apellido1) Then
@@ -2478,20 +2577,20 @@ Public Class wsAConsumer
             AltaConsumidorAuxiliares(InfoConsumidor)
 
             'sel = "DELETE FROM ConsumidoresDisponibilidad WHERE ContadorConsumidores = " & InfoConsumidor.Contador
-            'bd.Execute(sel, , False)
+            'bd.Execute(Sel,,, False)
 
             'For Each s In InfoConsumidor.Disponiblidad
             '    sel = "INSERT INTO ConsumidoresDisponibilidad (ContadorConsumidores, Disponibilidad) VALUES (" & InfoConsumidor.Contador & ", '" & s & "')"
-            '    bd.Execute(sel, , False)
+            '    bd.Execute(Sel,,, False)
             'Next
 
 
             'sel = "DELETE FROM ConsumidoresAnimales WHERE ContadorConsumidores = " & InfoConsumidor.Contador
-            'bd.Execute(sel, , False)
+            'bd.Execute(Sel,,, False)
 
             'For Each s In InfoConsumidor.AnimalesDomesticos
             '    sel = "INSERT INTO ConsumidoresAnimales (ContadorConsumidores, AnimalesDomesticos) VALUES (" & InfoConsumidor.Contador & ", '" & s & "')"
-            '    bd.Execute(sel, , False)
+            '    bd.Execute(Sel,,, False)
             'Next
             'Eliminar hijos (Dar de baja)
             Dim IdsPasados As New List(Of Integer)
@@ -2514,7 +2613,7 @@ Public Class wsAConsumer
             For i = 0 To AEliminar.Count - 1
                 'sel = "UPDATE Consumidores SET Baja = 1 WHERE Contador = " & AEliminar(i)
                 sel = "DELETE FROM Consumidores WHERE Contador = " & AEliminar(i)
-                bd.Execute(sel, , False)
+                bd.Execute(sel,,, False)
             Next
             'fin Eliminar hijos (Dar de baja)
 
@@ -2580,7 +2679,7 @@ Public Class wsAConsumer
                             ", FechaDeNacimiento = '" & Microsoft.VisualBasic.Format(s.FechaDeNacimiento, "yyyyMMdd") & "'" &
                             ", Sexo = '" & pf_ReplaceComillas(s.Sexo) & "'" &
                             " WHERE Contador = " & s.Contador
-                    bd.Execute(sel, , False)
+                    bd.Execute(sel,,, False)
 
                 End If
             Next
@@ -2640,7 +2739,7 @@ Public Class wsAConsumer
 
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message & " Notas: " & Notas
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message & " Notas: " & Notas
 
             EscribeLog(clResul.Mensaje & vbCrLf, , clResul.Codigo)
 
@@ -2685,7 +2784,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -2746,7 +2845,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -2765,48 +2864,97 @@ Public Class wsAConsumer
         Dim Sel As String
         Dim bd As New BaseDatos
 
-
         Sel = "DELETE FROM ConsumidoresEstablecimiento WHERE ContadorConsumidores = " & InfoConsumidor.Contador
-        bd.Execute(Sel, , False)
-
+        bd.Execute(Sel,,, False)
 
         For Each s In InfoConsumidor.EstablecimientosDeCompra
             Sel = "INSERT INTO ConsumidoresEstablecimiento (ContadorConsumidores, EstablecimientoDeCompra) VALUES (" & InfoConsumidor.Contador & ", '" & s & "')"
-            bd.Execute(Sel, , False)
+            Try
+                bd.Execute(Sel,,, False)
+            Catch ex As Exception
+                Dim NombreFuncion As String = ObtenerNombreFuncion()
+                EscribirEnControl("Error " & NombreFuncion & ": " & Sel)
+                Dim clResul As New clResultado
+                clResul.Codigo = GL_CodigoErrorGeneral
+                clResul.Mensaje = "Cuantos " & InfoConsumidor.EstablecimientosDeCompra.Count & " -" & ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+                EscribeLog(clResul.Mensaje & vbCrLf & Sel, , clResul.Codigo)
+            End Try
         Next
 
         Sel = "DELETE FROM ConsumidoresAlergias WHERE ContadorConsumidores = " & InfoConsumidor.Contador
-        bd.Execute(Sel, , False)
+        bd.Execute(Sel,,, False)
 
         For Each s In InfoConsumidor.Alergias2
             Sel = "INSERT INTO ConsumidoresAlergias (ContadorConsumidores, ContadorAlergia, Descripcion) VALUES (" & InfoConsumidor.Contador & ", " & s.Contador & ", '" & Funciones.pf_ReplaceComillas(s.Descripcion) & "')"
-            bd.Execute(Sel, , False)
+            Try
+                bd.Execute(Sel,,, False)
+            Catch ex As Exception
+                Dim NombreFuncion As String = ObtenerNombreFuncion()
+                EscribirEnControl("Error " & NombreFuncion & ": " & Sel)
+                Dim clResul As New clResultado
+                clResul.Codigo = GL_CodigoErrorGeneral
+                clResul.Mensaje = "Cuantos " & InfoConsumidor.Alergias2.Count & " -" & ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+                EscribeLog(clResul.Mensaje & vbCrLf & Sel, , clResul.Codigo)
+            End Try
         Next
 
         Sel = "DELETE FROM ConsumidoresHorariosDisponibles WHERE ContadorConsumidores = " & InfoConsumidor.Contador
-        bd.Execute(Sel, , False)
+        bd.Execute(Sel,,, False)
 
         For Each s In InfoConsumidor.HorariosDisponibles
             Sel = "INSERT INTO ConsumidoresHorariosDisponibles (ContadorConsumidores, ContadorDisponibilidad) VALUES (" & InfoConsumidor.Contador & ", " & s.Contador & " )"
-            bd.Execute(Sel, , False)
+            Try
+                bd.Execute(Sel,,, False)
+            Catch ex As Exception
+                Dim NombreFuncion As String = ObtenerNombreFuncion()
+                EscribirEnControl("Error " & NombreFuncion & ": " & Sel)
+                Dim clResul As New clResultado
+                clResul.Codigo = GL_CodigoErrorGeneral
+                clResul.Mensaje = "Cuantos " & InfoConsumidor.HorariosDisponibles.Count & " -" & ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+                EscribeLog(clResul.Mensaje & vbCrLf & Sel, , clResul.Codigo)
+            End Try
         Next
 
 
         Sel = "DELETE FROM ConsumidoresPersonasConviven WHERE ContadorConsumidores = " & InfoConsumidor.Contador
-        bd.Execute(Sel, , False)
+        bd.Execute(Sel,,, False)
 
         For Each s In InfoConsumidor.PersonasConviven
             Sel = "INSERT INTO ConsumidoresPersonasConviven (ContadorConsumidores, ContadorPersonasConviven,Cuantos) VALUES (" & InfoConsumidor.Contador & ", " & s.Contador & ", " & s.Cuantos & ")"
-            bd.Execute(Sel, , False)
+            Try
+                bd.Execute(Sel,,, False)
+            Catch ex As Exception
+                Dim NombreFuncion As String = ObtenerNombreFuncion()
+                EscribirEnControl("Error  " & NombreFuncion & ": " & Sel)
+                Dim clResul As New clResultado
+                clResul.Codigo = GL_CodigoErrorGeneral
+                clResul.Mensaje = "Cuantos " & InfoConsumidor.PersonasConviven.Count & " -" & ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+
+                EscribeLog(clResul.Mensaje & vbCrLf & Sel, , clResul.Codigo)
+            End Try
         Next
 
 
         Sel = "DELETE FROM ConsumidoresProductosFamiliar WHERE ContadorConsumidores = " & InfoConsumidor.Contador
-        bd.Execute(Sel, , False)
+        bd.Execute(Sel,,, False)
 
         For Each s In InfoConsumidor.ProductosPorcentajes
             Sel = "INSERT INTO ConsumidoresProductosFamiliar (ContadorConsumidores, ContadorProductosFamiliar,Cuantos) VALUES (" & InfoConsumidor.Contador & ", " & s.Contador & ", " & s.Cuantos & ")"
-            bd.Execute(Sel, , False)
+
+            Try
+                bd.Execute(Sel,,, False)
+            Catch ex As Exception
+                Dim NombreFuncion As String = ObtenerNombreFuncion()
+                EscribirEnControl("Error " & NombreFuncion & ": " & Sel)
+                Dim clResul As New clResultado
+                clResul.Codigo = GL_CodigoErrorGeneral
+                clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+                clResul.Mensaje = "Cuantos " & InfoConsumidor.PersonasConviven.Count & " -" & ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+                EscribeLog(clResul.Mensaje & vbCrLf & Sel, , clResul.Codigo)
+            End Try
+
+
+
         Next
 
         bd.CerrarBD()
@@ -2832,7 +2980,7 @@ Public Class wsAConsumer
             sel = "SELECT Email FROM ConsumidoresPteRegistro WHERE Id = " & IdUsuarioAccede
             Dim EmailOriginial As String = bd.Execute(sel, False, "", False)
 
-            If EmailOriginial.Trim <> InfoConsumidor.Email.Trim Then
+            If EmailOriginial.Trim.ToUpper <> InfoConsumidor.Email.Trim.ToUpper Then
                 clResul.Codigo = -1
                 clResul.Mensaje = "El Email no coincide con el email original"
                 Return clResul
@@ -2901,11 +3049,24 @@ Public Class wsAConsumer
             End If
 
             If Not IsNothing(InfoConsumidor.NIF) AndAlso InfoConsumidor.NIF <> "" Then
-                If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+
+                Try
+                    If Not NumeroNIF.CompruebaNif(InfoConsumidor.NIF).EsCorrecto Then
+                        clResul.Codigo = -1
+                        clResul.Mensaje = "El DNI no es correcto"
+                        Return clResul
+                    End If
+                Catch ex As Exception
+
                     clResul.Codigo = -1
-                    clResul.Mensaje = "El DNI no es correcto"
+                    If InfoConsumidor.NIF.Length < 9 Then
+                        clResul.Mensaje = "El DNI no es correcto"
+                    Else
+                        clResul.Mensaje = "El DNI no es correcto. Asegúrsese de que no falta ningún dígito"
+                    End If
+
                     Return clResul
-                End If
+                End Try
             End If
 
 
@@ -2952,7 +3113,7 @@ Public Class wsAConsumer
             sel = "UPDATE ConsumidoresPteRegistro SET TokenTemporal = '',PendienteCompletarRegistro=0,FechaAltaDefinitiva = GETDATE() WHERE Id = " & IdUsuarioAccede
             bd.Execute(sel,,, False)
 
-            clResul.Mensaje = ObtenerToken(InfoConsumidor.Email, Encriptacion.DesEncriptar(InfoConsumidor.ClaveAPP.Trim, "LAMBDAPI")).Token
+            clResul.Mensaje = ObtenerToken(InfoConsumidor.Email, Encriptacion.DesEncriptar(InfoConsumidor.ClaveAPP.Trim, "LAMBDAPI"), "WEB").Token
             clResul.Mensaje = Replace(clResul.Mensaje, "=", "%3D")
 
 
@@ -2973,7 +3134,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -3114,7 +3275,7 @@ Public Class wsAConsumer
            ",'" & Funciones.pf_ReplaceComillas(InfoConsumidor.ResponsableDeLaCompra.Trim) & "'" &
            ",'" & Funciones.pf_ReplaceComillas(InfoConsumidor.TelefonoMovil.ToUpper.Trim) & "'" &
            ",'" & Funciones.pf_ReplaceComillas(InfoConsumidor.TelefonoFijo.ToUpper.Trim) & "'" &
-           ",'" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim) & "'" &
+           ",'" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.Trim.ToLower) & "'" &
            ",0,0,'',0,0,'',NULL,0" &
            ",'" & Funciones.pf_ReplaceComillas(InfoConsumidor.TipoAlta.ToUpper.Trim) & "'" &
            ",'" & Funciones.pf_ReplaceComillas(InfoConsumidor.IBAN.ToUpper.Trim) & "'" &
@@ -3196,16 +3357,28 @@ Public Class wsAConsumer
             Configurar()
             bd = New BaseDatos
 
-            sel = "INSERT INTO DipositivosConAConsumerEliminados (Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma,FechaEliminacion)   " &
-         " SELECT Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma, GETDATE() FROM DipositivosConAConsumer WHERE RegistrationID =  '" & pf_ReplaceComillas(DatosDispositivo.RegistrationID) & "'"
+            Dim IdUsuarioAccede As Integer
+            IdUsuarioAccede = ObtenerIdUsuario()
+
+            sel = "INSERT INTO DipositivosConAConsumerEliminados (Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma,FechaEliminacion,Motivo )   " &
+         " SELECT Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma, GETDATE(),'ALTA DISPOSITIVO' FROM DipositivosConAConsumer WHERE ContadorConsumidor =  " & IdUsuarioAccede
+            bd.Execute(sel, , , False)
+
+            sel = "INSERT INTO DipositivosConAConsumerEliminados (Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma,FechaEliminacion,Motivo )   " &
+         " SELECT Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma, GETDATE(),'ALTA DISPOSITIVO' FROM DipositivosConAConsumer WHERE RegistrationID = '" & DatosDispositivo.RegistrationID & "' AND ContadorConsumidor <>  " & IdUsuarioAccede
             bd.Execute(sel, , , False)
 
 
-            Dim IdUsuarioAccede As Integer
-            IdUsuarioAccede = ObtenerIdUsuario()
+
             'sel = "DELETE FROM DipositivosConAConsumer WHERE RegistrationID =  '" & pf_ReplaceComillas(DatosDispositivo.RegistrationID) & "'"
             'sel = "DELETE FROM DipositivosConAConsumer WHERE ContadorConsumidor =  " & IdUsuarioAccede
-            sel = "DELETE FROM DipositivosConAConsumer WHERE RegistrationID =  '" & pf_ReplaceComillas(DatosDispositivo.RegistrationID) & "' OR  ContadorConsumidor =  " & IdUsuarioAccede
+
+
+            'sel = "DELETE FROM DipositivosConAConsumer WHERE RegistrationID =  '" & pf_ReplaceComillas(DatosDispositivo.RegistrationID) & "' OR  ContadorConsumidor =  " & IdUsuarioAccede
+            sel = "DELETE FROM DipositivosConAConsumer WHERE ContadorConsumidor =  " & IdUsuarioAccede
+            bd.Execute(sel,,, False)
+
+            sel = "DELETE FROM DipositivosConAConsumer WHERE RegistrationID = '" & DatosDispositivo.RegistrationID & "' AND ContadorConsumidor <>  " & IdUsuarioAccede
             bd.Execute(sel,,, False)
 
             If IsNothing(DatosDispositivo.VersionSO) Then
@@ -3247,7 +3420,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -3269,6 +3442,7 @@ Public Class wsAConsumer
         Dim sel As String = String.Empty
 
         Dim bd As BaseDatos
+        Dim Cuantos As Integer
 
         Try
             Configurar()
@@ -3276,13 +3450,20 @@ Public Class wsAConsumer
 
             Dim IdUsuarioAccede As Integer
             IdUsuarioAccede = ObtenerIdUsuario()
+
+
+
             sel = "SELECT COUNT(*) FROM DipositivosConAConsumer WHERE RegistrationID =  '" & pf_ReplaceComillas(DatosDispositivo.RegistrationID) & "' OR  ContadorConsumidor =  " & IdUsuarioAccede
-            Dim Cuantos As Integer = bd.Execute(sel, False, 0, False)
+            Cuantos = bd.Execute(sel, False, 0, False)
 
             If Cuantos = 0 Then
                 clResul.Codigo = -1
                 clResul.Mensaje = ""
             Else
+                If Not IsNothing(DatosDispositivo.Plataforma) Then
+                    sel = "UPDATE DipositivosConAConsumer SET Plataforma = '" & pf_ReplaceComillas(DatosDispositivo.Plataforma) & "'  WHERE RegistrationID =  '" & pf_ReplaceComillas(DatosDispositivo.RegistrationID) & "' OR  ContadorConsumidor =  " & IdUsuarioAccede
+                    bd.Execute(sel, , , False)
+                End If
                 clResul.Codigo = 0
                 clResul.Mensaje = ""
             End If
@@ -3301,7 +3482,71 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+
+            EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
+
+            Dim fe As WebFaultException(Of clResultado) = New WebFaultException(Of clResultado)(clResul, HttpStatusCode.BadRequest)
+            Throw fe
+
+        End Try
+
+
+
+
+
+    End Function
+    Public Function CerrarSesion(ByVal RegistrationID As String) As clResultado Implements IwsAConsumer.CerrarSesion
+
+
+        Dim clResul As New clResultado
+        Dim sel As String = String.Empty
+
+        Dim bd As BaseDatos
+
+        Try
+            Configurar()
+            bd = New BaseDatos
+
+            Dim IdUsuarioAccede As Integer
+            IdUsuarioAccede = ObtenerIdUsuario()
+
+            sel = "INSERT INTO DipositivosConAConsumerEliminados (Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma,FechaEliminacion,Motivo )   " &
+         " SELECT Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma, GETDATE(),'CIERRE SESION' FROM DipositivosConAConsumer WHERE ContadorConsumidor =  " & IdUsuarioAccede
+            bd.Execute(sel, , , False)
+
+            sel = "INSERT INTO DipositivosConAConsumerEliminados (Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma,FechaEliminacion,Motivo )   " &
+         " SELECT Contador,ContadorConsumidor,RegistrationID,FechaAlta,VersionAPP,PlayerIdOneSignal,VersionSO,Plataforma, GETDATE(),'CIERRE SESION' FROM DipositivosConAConsumer WHERE RegistrationID = '" & RegistrationID & "' AND ContadorConsumidor <>  " & IdUsuarioAccede
+            bd.Execute(sel, , , False)
+
+            sel = "DELETE FROM DipositivosConAConsumer WHERE ContadorConsumidor =  " & IdUsuarioAccede
+            bd.Execute(sel,,, False)
+
+            sel = "DELETE FROM DipositivosConAConsumer WHERE RegistrationID = '" & RegistrationID & "' AND ContadorConsumidor <>  " & IdUsuarioAccede
+            bd.Execute(sel,,, False)
+
+
+            sel = "UPDATE Consumidores SET APPAConsumerActiva =0 WHERE Contador = " & IdUsuarioAccede
+            bd.Execute(sel,,, False)
+
+            bd.CerrarBD()
+
+
+            clResul.Codigo = 0
+
+
+            Return clResul
+
+
+
+        Catch ex As Exception
+
+            Dim NombreFuncion As String = ObtenerNombreFuncion()
+
+            EscribirEnControl("Error " & NombreFuncion & ": " & sel)
+
+            clResul.Codigo = GL_CodigoErrorGeneral
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -3316,7 +3561,9 @@ Public Class wsAConsumer
 
     End Function
 
-    Public Function ExisteDispositivoAConsumer(ByVal PlayerID As String) As clResultado Implements IwsAConsumer.ExisteDispositivoAConsumer
+
+
+    Public Function ObtenerEstadoBaja() As clResultado Implements IwsAConsumer.ObtenerEstadoBaja
 
 
         Dim clResul As New clResultado
@@ -3328,11 +3575,27 @@ Public Class wsAConsumer
             Configurar()
             bd = New BaseDatos
 
-            sel = "SELECT COUNT(*) FROM DipositivosConAConsumer WHERE PlayerIdOneSignal =  '" & pf_ReplaceComillas(PlayerID) & "'"
-            Dim Cuantos As Integer
-            Cuantos = bd.Execute(sel, False)
+            Dim blnEstado As Boolean = False
+            Dim strEstado As String = ""
 
-            clResul.Codigo = Cuantos
+            Dim IdUsuarioAccede As Integer
+            IdUsuarioAccede = ObtenerIdUsuario()
+
+            sel = "SELECT Baja FROM Consumidores WHERE Contador =  " & IdUsuarioAccede
+            blnEstado = bd.Execute(sel, False, False, False)
+
+            If blnEstado Then
+                strEstado = "Baja"
+            Else
+                sel = "SELECT Baja FROM Consumidores WHERE Contador =  " & IdUsuarioAccede
+                blnEstado = bd.Execute(sel, False, False, False)
+                If blnEstado Then
+                    strEstado = "B. Temporal"
+                End If
+            End If
+
+            clResul.Codigo = 0
+            clResul.Mensaje = strEstado
 
             bd.CerrarBD()
 
@@ -3348,7 +3611,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -3393,7 +3656,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf, , clResul.Codigo)
 
@@ -3431,9 +3694,10 @@ Public Class wsAConsumer
                 FiltroEstudiosPasados = " AND (FechaFinPublicacion is NOT NULL OR (FechaFinPublicacion IS NULL AND ( (SELECT COUNT(*) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Numero = CEE.Sesion AND S.Fecha + ' ' + S.Hora  < GETDATE() ) > 0)   ) OR (FechaFinPublicacion IS NULL AND Sesion =-1))"
             End If
 
+            Dim SelInicial As String
+            'consumidorestudioestado
 
-
-            sel = "  SELECT CEE.ContadorConsumidor, E.Clasificacion, CEE.ContadorEstudio,E.Remuneracion, E.Minutos, E.Ciudad , ISNULL (Direccion,'') AS Direccion" &
+            SelInicial = "  SELECT (SELECT MIN (S.Fecha + ' ' + S.Hora) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio     ) as MinFecha, CEE.ContadorConsumidor, E.Clasificacion, CEE.ContadorEstudio,E.Remuneracion, E.Minutos, E.Ciudad , ISNULL (Direccion,'') AS Direccion" &
                  " , CASE WHEN (SELECT ContadorPadre FROM Consumidores C WHERE C.Contador = CEE.ContadorConsumidor) = 0 THEN '' ELSE RTRIM((SELECT Nombre + ' ' + Apellido1 + ' ' + Apellido2 FROM Consumidores C WHERE C.Contador = CEE.ContadorConsumidor)) END AS NombreHijo" &
                  " ,  (SELECT Sexo FROM Consumidores C WHERE C.Contador = CEE.ContadorConsumidor) as Sexo " &
                  " ,  CONVERT (BIT,   CASE WHEN (SELECT CuentaBancaria FROM Consumidores C WHERE C.Contador = CEE.ContadorConsumidor) = '' THEN 0 ELSE 1 END) as IBAN  " &
@@ -3445,6 +3709,7 @@ Public Class wsAConsumer
                  "   ,CASE " &
                  "    WHEN Sesion = 0 THEN 'NO INSCRITO'" &
                  "	WHEN Sesion = -1 THEN 'NO ASISTENCIA'" &
+                 "	WHEN Sesion = -2 THEN 'NO ASISTENCIA'" &
                  "	ELSE 'INSCRITO' END as Estado" &
                  " , 'Estudio en ' + Ciudad as TituloEstudio" &
                  " ,''  as Enlace" &
@@ -3456,12 +3721,15 @@ Public Class wsAConsumer
                  ", CONVERT (BIT, CASE WHEN Estado = 'NO ASISTENCIA' THEN 1 ELSE 0 END) As  Falta" &
                  ",Longitud ,  Latitud" &
                  ", CASE WHEN DATEDIFF (MINUTE, GETDATE(), (SELECT S.Fecha + ' ' + S.Hora FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Numero = CEE.Sesion   )) < 30 THEN 'SI' ELSE 'NO' END AS CerradoPorTiempo " &
-                 "   FROM consumidorestudioestado CEE INNER JOIN estudios E" &
+                 "   FROM XXXXXXXXXXX CEE INNER JOIN estudios E" &
                  "   ON CEE.ContadorEstudio = E.Contador" &
                  "   WHERE (ContadorConsumidor = " & IdUsuarioAccede & " OR (SELECT ContadorPadre FROM Consumidores C WHERE C.Contador = CEE.ContadorConsumidor) = " & IdUsuarioAccede & ")" &
                  "   AND FechaPublicacion IS NOT NULL " & FiltroEstudiosPendientes & FiltroEstudiosPasados &
-                 "  AND E.Ciudad <> ''  " &
-                 "  ORDER BY (SELECT MIN (S.Fecha + ' ' + S.Hora) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio     ) DESC"
+                 "  AND E.Ciudad <> ''  "
+
+            sel = Replace(SelInicial, "XXXXXXXXXXX", "consumidorestudioestado") & " UNION ALL " & Replace(SelInicial, "XXXXXXXXXXX", "consumidorestudioestadoHistorico") &
+                " ORDER BY MinFecha DESC"
+            '    "  ORDER BY (SELECT MIN (S.Fecha + ' ' + S.Hora) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio     ) DESC"
             EscribirEnControl("Sel Estudios: " & sel)
             Dim dtr As SqlDataReader
             dtr = bd.ExecuteReader(sel)
@@ -3517,7 +3785,13 @@ Public Class wsAConsumer
                     End If
 
                     If IsDBNull(dtr("Fecha")) Then
-                        Dato.strFechaEstudio = ""
+                        If IsDBNull(dtr("MinFecha")) Then
+                            Dato.strFechaEstudio = ""
+                        Else
+                            Dato.strFechaEstudio = Microsoft.VisualBasic.Format(dtr("MinFecha"), "dd/MM/yyyy")
+                            Dato.FechaEstudio = CDate(Dato.strFechaEstudio)
+                        End If
+
                     Else
                         If IsDBNull(dtr("Hora")) Then
                             Dato.strFechaEstudio = Microsoft.VisualBasic.Format(dtr("Fecha"), "dd/MM/yyyy")
@@ -3576,7 +3850,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -3740,7 +4014,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -3901,7 +4175,7 @@ Public Class wsAConsumer
     '        EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
     '        clResul.Codigo = GL_CodigoErrorGeneral
-    '        clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+    '        clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
     '        EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4013,19 +4287,27 @@ Public Class wsAConsumer
             dtr.Close()
             Dim DisponibleSesion As Integer = 100
 
-            If clGenerales.Cuenta("Estudios", " WHERE Contador = " & ContadorEstudio & " AND FechaFinPublicacion IS NULL") = 0 Then
+            If clGenerales.Cuenta("Estudios", " WHERE Contador = " & ContadorEstudio & " AND  FechaFinPublicacion IS NULL ") = 0 Then
                 clResul.Codigo = -2
-                clResul.Mensaje = "El estudio ya no se encuentra disponible"
+                clResul.Mensaje = "El estudio ya no está disponible cerrado"
                 Return clResul
             Else
+
                 If Sesion <> -1 Then
-                    If ObtenerDisponibleSesion(Edad, Sexo, ContadorEstudio, Sesion, ContadorConsumidor) <= 0 Then
-                        clResul.Codigo = -1
-                        clResul.Mensaje = "La sesión seleccionada se encuentra completa"
+                    If clGenerales.Cuenta("Estudios", " WHERE Contador = " & ContadorEstudio & " AND  Cerrado = 1") > 0 Then
+                        clResul.Codigo = -2
+                        clResul.Mensaje = "El estudio ya está cerrado"
                         Return clResul
+                    Else
+                        If ObtenerDisponibleSesion(Edad, Sexo, ContadorEstudio, Sesion, ContadorConsumidor) <= 0 Then
+                            clResul.Codigo = -1
+                            clResul.Mensaje = "La sesión seleccionada se encuentra completa"
+                            Return clResul
+                        End If
                     End If
                 End If
             End If
+
 
 
             If Sesion > 0 Then
@@ -4200,7 +4482,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4325,7 +4607,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4380,7 +4662,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4434,7 +4716,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4488,7 +4770,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4541,7 +4823,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4595,7 +4877,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4659,7 +4941,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4723,7 +5005,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4786,7 +5068,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4846,7 +5128,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4909,7 +5191,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -4960,7 +5242,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -5033,7 +5315,7 @@ Public Class wsAConsumer
     '        EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
     '        clResul.Codigo = GL_CodigoErrorGeneral
-    '        clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+    '        clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
     '        EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -5101,7 +5383,7 @@ Public Class wsAConsumer
     '        EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
     '        clResul.Codigo = GL_CodigoErrorGeneral
-    '        clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+    '        clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
     '        EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -5151,7 +5433,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -5279,7 +5561,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message & " - " & sel
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message & " - " & sel
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -5313,7 +5595,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = NombreFuncion & "Error general." & ex.Message & " - " & sel
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message & " - " & sel
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
