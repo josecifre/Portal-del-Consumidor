@@ -1286,6 +1286,13 @@ Public Class wsAConsumer
         IdUsuarioAccede = ObtenerIdUsuario()
 
 
+        If Pass.Contains("%") Or Pass.Contains("?") Or Pass.Contains("|") Or Pass.Contains("&") Or Pass.Contains("-") Or Pass.Contains("/") Then
+            clResul.Codigo = -3
+            clResul.Mensaje = "La contraseña no puede contener los símbolos %,?,|,&,-,/"
+            Return clResul
+        End If
+
+
         Dim bd As BaseDatos
 
         Try
@@ -2612,8 +2619,14 @@ Public Class wsAConsumer
 
             For i = 0 To AEliminar.Count - 1
                 'sel = "UPDATE Consumidores SET Baja = 1 WHERE Contador = " & AEliminar(i)
-                sel = "DELETE FROM Consumidores WHERE Contador = " & AEliminar(i)
-                bd.Execute(sel,,, False)
+                sel = "SELECT COUNT(*) FROM ConsumidorEstudioEstado WHERE ContadorConsumidor = " & AEliminar(i)
+                Dim Cua As Integer
+                Cua = bd.Execute(sel, False,, False)
+                If Cua = 0 Then
+                    sel = "DELETE FROM Consumidores WHERE Contador = " & AEliminar(i)
+                    bd.Execute(sel,,, False)
+                End If
+
             Next
             'fin Eliminar hijos (Dar de baja)
 
