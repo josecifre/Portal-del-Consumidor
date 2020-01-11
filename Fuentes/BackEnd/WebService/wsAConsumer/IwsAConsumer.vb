@@ -313,6 +313,23 @@ Public Interface IwsAConsumer
     <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
     Function PrevioBaja(Codigo As String) As clResultado
 
+
+    <OperationContract()>
+    <FaultContract(GetType(clResultado))>
+    <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
+    Function PonerEnReserva(ContadorEstudio As Integer, Sesion As Integer) As clResultado
+
+    <OperationContract()>
+    <FaultContract(GetType(clResultado))>
+    <WebInvoke(Method:="POST", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
+    Function EnviarAudio(ByVal Audio As clRespuestasAudios) As clResultado
+
+
+    <OperationContract()>
+    <FaultContract(GetType(clResultado))>
+    <WebInvoke(Method:="GET", ResponseFormat:=WebMessageFormat.Json, RequestFormat:=WebMessageFormat.Json, BodyStyle:=WebMessageBodyStyle.WrappedRequest)>
+    Function ObtenerVersionAPP2(Plataforma As String) As clDatosAPP
+
 End Interface
 
 ' Utilice un contrato de datos, como se ilustra en el ejemplo siguiente, para agregar tipos compuestos a las operaciones de servicio.
@@ -1133,6 +1150,8 @@ Public Class clDatosAPP
     <DataMember()>
     Public Property ObligaSalir As Boolean
 
+    <DataMember()>
+    Public Property Plataforma As String
 
 
 End Class
@@ -1157,7 +1176,54 @@ Public Class clDatosProductosAConsumer
 End Class
 
 <DataContract()>
+Public Class clRespuestasAudios
+
+    <DataMember()>
+    Public Property IdAudio As Integer
+
+    <DataMember()>
+    Public Property Texto As String
+
+End Class
+
+
+<DataContract()>
+Public Class clAudios
+
+    <DataMember()>
+    Public Property Id As Integer
+
+    <DataMember()>
+    Public Property Texto As String
+
+    <DataMember()>
+    Public Property Producto As String
+
+    <DataMember()>
+    Public Property Titulo As String
+
+    <DataMember()>
+    Public Property Enviado As Boolean
+
+    <DataMember()>
+    Public Property DuracionMaxima As Integer
+
+    <DataMember()>
+    Public Property Posicion As Integer
+End Class
+
+<DataContract()>
 Public Class clEstudios
+
+    <DataMember()>
+    Public Property Audios As List(Of clAudios)
+
+
+    <DataMember()>
+    Public Property TextoUltimaFecha As String
+
+    <DataMember()>
+    Public Property ComunidadOnLine As String
 
     <DataMember()>
     Public Property Hombre As Boolean
@@ -1266,6 +1332,9 @@ Public Class clEstudioDetalle
 
     <DataMember()>
     Public Property InscritoEnEstaSesion As Boolean
+
+    <DataMember()>
+    Public Property EnReserva As Boolean
 
 End Class
 

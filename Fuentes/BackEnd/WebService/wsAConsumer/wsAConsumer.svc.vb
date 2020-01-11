@@ -1055,8 +1055,26 @@ Public Class wsAConsumer
             Configurar()
             bd = New BaseDatos
 
-            sel = "UPDATE DatosAPP SET Version = '" & DatosAPP.Version & "', ObligaSalir = " & pf_ReplaceTrueFalse(DatosAPP.ObligaSalir) & ", FechaPublicacion =GETDATE()"
+            If IsNothing(DatosAPP.Plataforma) Then
+                DatosAPP.Plataforma = "ANDROID"
+            End If
+
+            Dim CampoActualizar As String
+
+            If DatosAPP.Plataforma = "ANDROID" Then
+                CampoActualizar = "VersionAndroid"
+            Else
+                CampoActualizar = "VersionIOS"
+            End If
+
+            sel = "UPDATE DatosAPP SET " & CampoActualizar & " = '" & DatosAPP.Version & "', ObligaSalir = " & pf_ReplaceTrueFalse(DatosAPP.ObligaSalir) & ", FechaPublicacion =GETDATE()"
             bd.Execute(sel,  , , False)
+
+            If DatosAPP.Plataforma = "ANDROID" Then
+                sel = "UPDATE DatosAPP SET Version = '" & DatosAPP.Version & "'"
+                bd.Execute(sel,  , , False)
+            End If
+
 
             bd.CerrarBD()
 
@@ -1110,6 +1128,66 @@ Public Class wsAConsumer
                 dtr.Read()
 
                 mensa.Version = dtr("Version")
+                mensa.ObligaSalir = dtr("ObligaSalir")
+
+            End If
+
+            dtr.Close()
+
+
+            Return mensa
+
+
+
+        Catch ex As Exception
+
+            Dim NombreFuncion As String = ObtenerNombreFuncion()
+
+            EscribirEnControl("Error " & NombreFuncion & ": " & sel)
+
+            clResul.Codigo = GL_CodigoErrorGeneral
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+
+            EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
+
+            Dim fe As WebFaultException(Of clResultado) = New WebFaultException(Of clResultado)(clResul, HttpStatusCode.BadRequest)
+            Throw fe
+
+        End Try
+
+    End Function
+
+
+    Public Function ObtenerVersionAPP2(Plataforma As String) As clDatosAPP Implements IwsAConsumer.ObtenerVersionAPP2
+
+        Dim clResul As New clResultado
+        Dim sel As String = String.Empty
+        Dim bd As BaseDatos
+        '  Dim IdUsuarioAccede As Integer
+
+        Try
+
+            '  IdUsuarioAccede = ObtenerIdUsuario()
+
+
+            bd = New BaseDatos
+            Dim mensa As New clDatosAPP
+
+            Dim dtr As SqlClient.SqlDataReader
+
+            sel = "SELECT * FROM DatosAPP "
+            dtr = bd.ExecuteReader(sel)
+
+            If dtr.HasRows Then
+                dtr.Read()
+
+
+                If Plataforma = "ANDROID" Then
+                    mensa.Version = dtr("VersionAndroid")
+                Else
+                    mensa.Version = dtr("VersionIOS")
+                End If
+
                 mensa.ObligaSalir = dtr("ObligaSalir")
 
             End If
@@ -1690,7 +1768,7 @@ Public Class wsAConsumer
     End Function
     Public Function AltaPendienteRegistroAPP(ByVal InfoConsumidor As clInfoConsumidor) As clResultado Implements IwsAConsumer.AltaPendienteRegistroAPP
 
-
+        Dim LLego As String = ""
         Dim clResul As New clResultado
         Dim sel As String = String.Empty
 
@@ -1816,10 +1894,12 @@ Public Class wsAConsumer
                 If IsNothing(InfoConsumidor.Apellido2) Then
                     InfoConsumidor.Apellido2 = ""
                 End If
-
+                LLego = "llego 1"
                 Dim Id As Integer
                 sel = "SELECT MAX(Id) FROM ConsumidoresPteRegistro WHERE UPPER(Email) = '" & Funciones.pf_ReplaceComillas(InfoConsumidor.Email.ToUpper.Trim) & "'"
+                LLego = "llego 2"
                 Id = bd.Execute(sel, False,, False)
+                LLego = "llego 3. Id = " & Id
 
                 sel = "INSERT INTO ConsumidoresPendienteRegistroAPP (" &
            " [Contador],FechaDeInscripcion, [Ciudad], [Nombre], Apellido1, Apellido2, [NIF], [Sexo], [FechaDeNacimiento], [Nacionalidad] " &
@@ -1854,7 +1934,7 @@ Public Class wsAConsumer
                 Dim TextoSiNoEs As String
 
 
-
+                LLego = "llego 4. Sel = " & sel
                 Texto = vbCrLf & "Muchas gracias por registrarte en ainia Consumer." & vbCrLf & vbCrLf & "Para finalizar tu registro tan sólo tienes que introducir estos dígitos en la app:" & vbCrLf & vbCrLf & Codigo
 
 
@@ -1874,7 +1954,7 @@ Public Class wsAConsumer
 
                     EnviarCorreoConCuentaConfigurada("", GL_EmailIncidencias, "", "Error en la web", Texto, "")
                 End If
-
+                LLego = "llego 5."
 
             End If
 
@@ -1894,7 +1974,7 @@ Public Class wsAConsumer
             EscribirEnControl("Error " & NombreFuncion & ": " & sel & " " & ex.Message)
 
             clResul.Codigo = GL_CodigoErrorGeneral
-            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message & vbCrLf & "Llego: " & LLego
 
             EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
 
@@ -2367,7 +2447,59 @@ Public Class wsAConsumer
 
         Return TextoOrigenTotal
     End Function
+    Public Function EnviarAudio(ByVal Audio As clRespuestasAudios) As clResultado Implements IwsAConsumer.EnviarAudio
 
+
+
+        Dim clResul As New clResultado
+
+        Try
+
+
+            Dim bd As BaseDatos
+            Dim IdUsuarioAccede As Integer
+            IdUsuarioAccede = ObtenerIdUsuario()
+            Configurar()
+            bd = New BaseDatos
+
+            Dim sel As String = String.Empty
+            sel = "INSERT INTO AudiosConsumidores (IdAudio, IdConsumidor, Texto, Fecha) VALUES (" &
+                   Audio.IdAudio &
+                   ", " & IdUsuarioAccede &
+                   ", '" & pf_ReplaceComillas(Audio.Texto) & "'" &
+                   ", GETDATE() " &
+                   ")"
+
+            bd.Execute(sel)
+
+            bd.CerrarBD()
+
+
+            clResul.Codigo = 0
+            clResul.Mensaje = ""
+
+            Return clResul
+
+
+
+        Catch ex As Exception
+
+            Dim NombreFuncion As String = ObtenerNombreFuncion()
+
+
+
+            clResul.Codigo = GL_CodigoErrorGeneral
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+
+            EscribeLog(clResul.Mensaje & vbCrLf, , clResul.Codigo)
+
+            Dim fe As WebFaultException(Of clResultado) = New WebFaultException(Of clResultado)(clResul, HttpStatusCode.BadRequest)
+            Throw fe
+
+        End Try
+
+
+    End Function
     Public Function ModificarConsumidor(ByVal InfoConsumidor As clInfoConsumidor) As clResultado Implements IwsAConsumer.ModificarConsumidor
 
         ' EscribirEnControl("InfoConsumidor.MesDeNacimiento.ToString " & InfoConsumidor.MesDeNacimiento.ToString)
@@ -3698,7 +3830,8 @@ Public Class wsAConsumer
             Dim FiltroEstudiosPendientes As String = ""
             Dim FiltroEstudiosPasados As String = ""
 
-            FiltroEstudiosPendientes = "  AND CEE.EstudioVisible = 1 AND PublicadoParaAConsumer = 1 AND FechaFinPublicacion is NULL  AND (SELECT COUNT(*) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Fecha + ' ' + S.Hora  >= GETDATE() ) > 0 and (SELECT COUNT(*) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Numero = CEE.Sesion AND S.Fecha + ' ' + S.Hora  < GETDATE() ) = 0"
+            FiltroEstudiosPendientes = "  AND CEE.EstudioVisible = 1 AND PublicadoParaAConsumer = 1 AND FechaFinPublicacion is NULL " &
+                " AND (( (SELECT COUNT(*) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Fecha + ' ' + S.Hora  >= GETDATE() ) > 0 and (SELECT COUNT(*) FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Numero = CEE.Sesion AND S.Fecha + ' ' + S.Hora  < GETDATE() ) = 0) OR Clasificacion = 'ON LINE' )"
 
             If Tipo = 1 Then 'Histórico
                 FiltroEstudiosPendientes = ""
@@ -3734,6 +3867,8 @@ Public Class wsAConsumer
                  ", CONVERT (BIT, CASE WHEN Estado = 'NO ASISTENCIA' THEN 1 ELSE 0 END) As  Falta" &
                  ",Longitud ,  Latitud" &
                  ", CASE WHEN DATEDIFF (MINUTE, GETDATE(), (SELECT S.Fecha + ' ' + S.Hora FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Numero = CEE.Sesion   )) < 30 THEN 'SI' ELSE 'NO' END AS CerradoPorTiempo " &
+                 ", ISNULL((SELECT Enlace FROM ComunidadOnLineConsumidores ws WHERE ws.ContadorEstudio = E.Contador AND ws.ContadorConsumidor = " & IdUsuarioAccede & " ),'') as ComunidadOnLine " &
+                 ", (SELECT MAX(FechaInserta) FROM ConsumidorEstudioEstado) as UltimaInscripcion " &
                  "   FROM XXXXXXXXXXX CEE INNER JOIN estudios E" &
                  "   ON CEE.ContadorEstudio = E.Contador" &
                  "   WHERE (ContadorConsumidor = " & IdUsuarioAccede & " OR (SELECT ContadorPadre FROM Consumidores C WHERE C.Contador = CEE.ContadorConsumidor) = " & IdUsuarioAccede & ")" &
@@ -3753,6 +3888,25 @@ Public Class wsAConsumer
 
 
                     Dim Dato = New clEstudios
+
+                    If Not IsDBNull(dtr("UltimaInscripcion")) Then
+                        Dim MinutosUltimaInscripcion As Integer
+                        MinutosUltimaInscripcion = DateDiff(DateInterval.Minute, Now, dtr("UltimaInscripcion"))
+                        Dato.TextoUltimaFecha = "Ultima inscripción hace " & MinutosUltimaInscripcion & " minutos"
+                        If MinutosUltimaInscripcion > 60 Then
+                            MinutosUltimaInscripcion = DateDiff(DateInterval.Hour, Now, dtr("UltimaInscripcion"))
+                            Dato.TextoUltimaFecha = "Ultima inscripción hace " & MinutosUltimaInscripcion & " horas"
+                        End If
+                        If MinutosUltimaInscripcion > 1440 Then
+                            MinutosUltimaInscripcion = DateDiff(DateInterval.Day, Now, dtr("UltimaInscripcion"))
+                            Dato.TextoUltimaFecha = "Ultima inscripción hace " & MinutosUltimaInscripcion & " días"
+                        End If
+
+                        Dato.TextoUltimaFecha = "Ultima inscripción hace 2 minutos"
+                    Else
+                        Dato.TextoUltimaFecha = ""
+                    End If
+
                     Dato.ContadorConsumidor = dtr("ContadorConsumidor")
                     Dato.Clasificacion = dtr("Clasificacion")
                     Dato.NombreHijo = dtr("NombreHijo")
@@ -3829,6 +3983,43 @@ Public Class wsAConsumer
                         Dato.IBAN = dtr("IBAN")
                     End If
 
+                    Dato.ComunidadOnLine = dtr("ComunidadOnLine")
+
+
+                    'Audios
+                    Dato.Audios = New List(Of clAudios)
+
+                    If Tipo <> 1 Then 'Pendientes
+                        sel = "SELECT A.Id, A.Titulo, A.DuracionMaxima, A.Posicion " &
+                       ", CONVERT (BIT, (SELECT COUNT(*) FROM AudiosConsumidores WHERE IdAudio = A.Id AND IdConsumidor =  " & IdUsuarioAccede & " )) as Enviado " &
+                       ", ISNULL( (SELECT Nombre FROM Productos WHERE Id = A.IdProducto),'') as Producto " &
+                       " FROM Audios A WHERE IdEstudio = " & dtr("ContadorEstudio")
+                        EscribirEnControl("sel Audios: " & sel)
+
+                        Dim bd2 As New BaseDatos
+                        Dim dtr2 As SqlDataReader
+                        dtr2 = bd2.ExecuteReader(sel)
+
+                        If dtr2.HasRows Then
+                            While dtr2.Read()
+
+                                Dim Audio = New clAudios
+                                Audio.DuracionMaxima = dtr2("DuracionMaxima")
+                                Audio.Enviado = dtr2("Enviado")
+                                Audio.Id = dtr2("Id")
+                                Audio.Titulo = dtr2("Titulo")
+                                Audio.Posicion = dtr2("Posicion")
+                                Audio.Producto = dtr2("Producto")
+                                Audio.Texto = ""
+
+                                Dato.Audios.Add(Audio)
+                            End While
+                        End If
+                        dtr2.Close()
+                    End If
+
+                    'FIN Audios
+
                     Datos.Add(Dato)
 
 
@@ -3871,6 +4062,63 @@ Public Class wsAConsumer
             Throw fe
 
         End Try
+
+
+
+    End Function
+    Public Function PonerEnReserva(ContadorEstudio As Integer, Sesion As Integer) As clResultado Implements IwsAConsumer.PonerEnReserva
+
+
+        Dim clResul As New clResultado
+        Dim sel As String = String.Empty
+        Dim bd As BaseDatos
+        Dim IdUsuarioAccede As Integer
+
+        Try
+
+            IdUsuarioAccede = ObtenerIdUsuario()
+            bd = New BaseDatos
+
+            sel = "SELECT COUNT(*) FROM ReservasEstudios WHERE ContadorEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & IdUsuarioAccede & " AND Sesion = " & Sesion
+            Dim Cuantos As Boolean = bd.Execute(sel, False, 0)
+            If Cuantos = 0 Then
+                sel = "INSERT INTO ReservasEstudios (ContadorEstudio,ContadorConsumidor,Sesion ) VALUES (" & ContadorEstudio & ", " & IdUsuarioAccede & ", " & Sesion & ")"
+                bd.Execute(sel)
+            Else
+                sel = "DELETE FROM ReservasEstudios WHERE ContadorEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & IdUsuarioAccede & " AND Sesion=" & Sesion
+                bd.Execute(sel)
+            End If
+
+
+
+            clResul.Codigo = 0
+            clResul.Mensaje = ""
+            clResul.InformacionAdicional = ""
+
+
+
+
+            Return clResul
+
+
+
+        Catch ex As Exception
+
+            Dim NombreFuncion As String = ObtenerNombreFuncion()
+
+            EscribirEnControl("Error " & NombreFuncion & ": " & sel)
+
+            clResul.Codigo = GL_CodigoErrorGeneral
+            clResul.Mensaje = ObtenerTexotOrigen() & " - " & NombreFuncion & "Error general." & ex.Message
+
+            EscribeLog(clResul.Mensaje & vbCrLf & sel, , clResul.Codigo)
+
+            Dim fe As WebFaultException(Of clResultado) = New WebFaultException(Of clResultado)(clResul, HttpStatusCode.BadRequest)
+            Throw fe
+
+        End Try
+
+
 
 
 
@@ -3957,13 +4205,14 @@ Public Class wsAConsumer
             '      " SELECT  CONVERT(VARCHAR(50)," & ContadorEstudio & ") + '|' + CONVERT(VARCHAR(50)," & ContadorConsumidor & ") + '|-1|1' AS Clave ,  100 AS Sesiones, '20000101' as Fecha,  '' AS Hora, 100  as Disponible," & ContadorEstudio & " AS ContadorEstudio" &
             '      " ORDER BY Numero "
 
-            sel = "SELECT CONVERT(VARCHAR(50)," & ContadorEstudio & ") + '|' + CONVERT(VARCHAR(50)," & ContadorConsumidor & ") + '|' + CONVERT(VARCHAR(50),Numero) + '|' + CONVERT(VARCHAR(50),CASE WHEN " & CampoDisponible & " = 0 THEN 0 ELSE Disponible END) AS Clave , Numero AS Sesiones,  Fecha,  Hora, CASE WHEN " & CampoDisponible & " = 0 THEN 0 ELSE " & CampoDisponible & " END  as Disponible," & ContadorEstudio & " AS ContadorEstudio FROM " &
+            sel = "SELECT CONVERT(VARCHAR(50)," & ContadorEstudio & ") + '|' + CONVERT(VARCHAR(50)," & ContadorConsumidor & ") + '|' + CONVERT(VARCHAR(50),Numero) + '|' + CONVERT(VARCHAR(50),CASE WHEN " & CampoDisponible & " = 0 THEN 0 ELSE Disponible END) AS Clave , Numero AS Sesiones,  Fecha,  Hora, CASE WHEN " & CampoDisponible & " = 0 THEN 0 ELSE " & CampoDisponible & " END  as Disponible," & ContadorEstudio & " AS ContadorEstudio, EnReserva FROM " &
                   " (SELECT ContadorEstudio,Numero,Fecha,Hora,NumeroDeConsumidores " &
                   ", NumeroDeConsumidores - ( select COUNT (*) FROM ConsumidorEstudioEstado CEE WHERE CEE.ContadorEstudio = S.ContadorEstudio AND CEE.Sesion = S.Numero and Estado = 'ACEPTADO' ) as Disponible " &
+                  ", ( SELECT COUNT (*) FROM ReservasEstudios CEE WHERE CEE.ContadorEstudio = S.ContadorEstudio AND CEE.ContadorConsumidor = " & ContadorConsumidor & " AND CEE.Sesion = S.Numero ) as EnReserva " &
                   " FROM Sesiones S WHERE ContadorEstudio = " & ContadorEstudio & ") S" &
                   " WHERE ContadorEstudio = " & ContadorEstudio &
                   " UNION ALL  " &
-                  " SELECT  CONVERT(VARCHAR(50)," & ContadorEstudio & ") + '|' + CONVERT(VARCHAR(50)," & ContadorConsumidor & ") + '|-1|1' AS Clave ,  100 AS Sesiones, '20000101' as Fecha,  '' AS Hora, 100  as Disponible," & ContadorEstudio & " AS ContadorEstudio" &
+                  " SELECT  CONVERT(VARCHAR(50)," & ContadorEstudio & ") + '|' + CONVERT(VARCHAR(50)," & ContadorConsumidor & ") + '|-1|1' AS Clave ,  100 AS Sesiones, '20000101' as Fecha,  '' AS Hora, 100  as Disponible," & ContadorEstudio & " AS ContadorEstudio,-1 as EnReserva" &
                   " ORDER BY Numero "
 
             '   EscribirEnControl("sel det est " & sel)
@@ -4005,6 +4254,13 @@ Public Class wsAConsumer
                     If SesionInscrito = EstudioDetalle.Sesiones Then
                         EstudioDetalle.InscritoEnEstaSesion = True
                     End If
+
+                    If dtr("EnReserva") > 0 Then
+                        EstudioDetalle.EnReserva = True
+                    Else
+                        EstudioDetalle.EnReserva = False
+                    End If
+
 
                     EstudiosDetalle.Add(EstudioDetalle)
 
@@ -4326,10 +4582,10 @@ Public Class wsAConsumer
             If Sesion > 0 Then
 
                 Dim aff As Integer
-                sel = "UPDATE ConsumidorEstudioEstado SET Estado = 'ACEPTADO', Sesion=" & Sesion & ", Observaciones = '', Edad = " & Edad & ",SMS=NULL,PagadoPorTransferencia='',FechaPagoTransferencia=NULL ,TipoInscripcion = '" & TipoInscripcion & "', FechaInscripcion = GETDATE(),Sexo= '" & Sexo & "' WHERE ContadorEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor
+                sel = "UPDATE ConsumidorEstudioEstado SET Estado = 'ACEPTADO', Sesion=" & Sesion & ", Observaciones = '', Edad = " & Edad & ",SMS=NULL,PagadoPorTransferencia='',FechaPagoTransferencia=NULL ,TipoInscripcion = '" & TipoInscripcion & "', FechaInscripcion = GETDATE(),Sexo= '" & Sexo & "', FechaInserta = GETDATE() WHERE ContadorEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor
                 aff = bd.Execute(sel, , , False)
                 If aff < 1 Then
-                    sel = "INSERT INTO ConsumidorEstudioEstado(ContadorEstudio,ContadorConsumidor,Estado,Sesion,Observaciones,Edad,SMS,PagadoPorTransferencia,FechaPagoTransferencia,TipoInscripcion,FechaInscripcion,Sexo) VALUES (" & ContadorEstudio & ", " & ContadorConsumidor & ",  'ACEPTADO'," & Sesion & ",''," & Edad & ",NULL,0,NULL,'" & TipoInscripcion & "',GETDATE(), '" & Sexo & "')"
+                    sel = "INSERT INTO ConsumidorEstudioEstado(ContadorEstudio,ContadorConsumidor,Estado,Sesion,Observaciones,Edad,SMS,PagadoPorTransferencia,FechaPagoTransferencia,TipoInscripcion,FechaInscripcion,Sexo,FechaInserta) VALUES (" & ContadorEstudio & ", " & ContadorConsumidor & ",  'ACEPTADO'," & Sesion & ",''," & Edad & ",NULL,0,NULL,'" & TipoInscripcion & "',GETDATE(), '" & Sexo & "',GETDATE())"
                     bd.Execute(sel, , , False)
                 End If
 
@@ -4480,9 +4736,17 @@ Public Class wsAConsumer
                     clResul.Mensaje = "Inscripción cancelada correctamente"
                 Else
                     clResul.Mensaje = "Inscripción realizada correctamente"
+
+                    sel = "DELETE FROM ReservasEstudios WHERE ContadorEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor & " AND Sesion=" & Sesion
+                    bd.Execute(sel)
+
                 End If
 
+
+
             End If
+
+
 
 
 

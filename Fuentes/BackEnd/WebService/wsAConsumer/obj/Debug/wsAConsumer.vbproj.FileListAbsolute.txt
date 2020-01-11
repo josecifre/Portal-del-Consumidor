@@ -14,8 +14,8 @@ D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsum
 D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.Resources.resources
 D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.vbproj.GenerateResource.Cache
 D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.dll.licenses
-D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.vbproj.CoreCompileInputs.cache
 D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.dll
 D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.xml
 D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.pdb
-D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.vbprojResolveAssemblyReference.cache
+D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.vbproj.CopyComplete
+D:\EnDesarrollo\Ainia\Portal del Consumidor\Fuentes\BackEnd\WebService\wsAConsumer\obj\Debug\wsAConsumer.vbprojAssemblyReference.cache

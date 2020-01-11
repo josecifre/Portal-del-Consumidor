@@ -29,10 +29,14 @@ Public Class RestAuthorizationManager
         'config.EnableCors(Cors)
         Dim IncominAntes As String = operationContext.IncomingMessageHeaders.To.AbsolutePath
         Dim IncominMesHead As String = operationContext.IncomingMessageHeaders.To.AbsolutePath
-        IncominMesHead = Replace(IncominMesHead, "wsAConsumerPruebas", "")
-        IncominMesHead = Replace(IncominMesHead, "wsAConsumer.svc", "")
-        IncominMesHead = Replace(IncominMesHead, "wsAConsumer", "")
-        IncominMesHead = Replace(IncominMesHead, "/", "")
+
+        'EscribirEnControl("IncominMesHead: " & IncominMesHead)
+
+        IncominMesHead = Replace(IncominMesHead, "wsAConsumerPruebas", "",,, CompareMethod.Text)
+        IncominMesHead = Replace(IncominMesHead, "wsAConsumer.svc", "",,, CompareMethod.Text)
+        IncominMesHead = Replace(IncominMesHead, "wsAConsumer", "",,, CompareMethod.Text)
+        IncominMesHead = Replace(IncominMesHead, "https://consumolabmanagement.consumolab.es/", "",,, CompareMethod.Text)
+        IncominMesHead = Replace(IncominMesHead, "/", "",,, CompareMethod.Text)
 
 
         Dim Token As String
@@ -47,6 +51,8 @@ Public Class RestAuthorizationManager
 
         Dim IdUsu As Integer
         Dim p As String = ""
+
+        '   EscribirEnControl("IncominMesHead: " & IncominMesHead)
 
         If EsFuncionDeAutenticacion(IncominMesHead) Then
             Return True
@@ -588,7 +594,7 @@ Module Funciones
             'si hace falta
             smtp.EnableSsl = clEmailEnvios.SSL
 
-            smtp.UseDefaultCredentials = False
+            'smtp.UseDefaultCredentials = False
             smtp.Credentials = New System.Net.NetworkCredential(clEmailEnvios.Usuario, clEmailEnvios.Pass)
             lLEGO = "Send"
             Try
@@ -651,9 +657,9 @@ Module Funciones
             Directorio = clVariables.RutaServidor & "\" & Directorio
         End If
         If Not IO.Directory.Exists(Directorio) Then
-            EscribirEnControl("voy a crear: " & Directorio)
+            '   EscribirEnControl("voy a crear: " & Directorio)
             IO.Directory.CreateDirectory(Directorio)
-            EscribirEnControl("he creaod: " & Directorio)
+            '   EscribirEnControl("he creaod: " & Directorio)
         End If
         Return Directorio
     End Function

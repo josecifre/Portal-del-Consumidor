@@ -20,34 +20,43 @@ Module EnviarEmail
 
     Public Sub ConfigurarEmailEnvio()
 
-        If My.Settings.DondeApunto = "http://portalconsumidor.ainia.es" Then
-            clEmailEnvios.Puerto = 587
-            clEmailEnvios.Pass = "in1234#TB"
-            clEmailEnvios.smtp = "mail.tresbits.es"
-            clEmailEnvios.Email = "info@tresbits.es"
-            clEmailEnvios.Usuario = "info@tresbits.es"
-            clEmailEnvios.ResponderA = "info@tresbits.es"
-            clEmailEnvios.SSL = False
-            GL_EmailIncidencias = GL_EmailJoseCifre
-            GL_NombreAMostrar = "ainia Consumer"
-        Else
+        'If My.Settings.DondeApunto = "http://portalconsumidor.ainia.es" Then
+        '    clEmailEnvios.Puerto = 587
+        '    clEmailEnvios.Pass = "in1234#TB"
+        '    clEmailEnvios.smtp = "mail.tresbits.es"
+        '    clEmailEnvios.Email = "info@tresbits.es"
+        '    clEmailEnvios.Usuario = "info@tresbits.es"
+        '    clEmailEnvios.ResponderA = "info@tresbits.es"
+        '    clEmailEnvios.SSL = False
+        '    GL_EmailIncidencias = GL_EmailJoseCifre
+        '    GL_NombreAMostrar = "ainia Consumer"
+        'Else
 
-            clEmailEnvios.Puerto = 25
-            clEmailEnvios.Pass = ""
-            clEmailEnvios.smtp = "172.26.1.15"
+        '    clEmailEnvios.Puerto = 25
+        '    clEmailEnvios.Pass = ""
+        '    clEmailEnvios.smtp = "172.26.1.15"
 
-            clEmailEnvios.Email = "consumidores@ainia.es"
-            clEmailEnvios.Usuario = "consumidores@ainia.es"
-            clEmailEnvios.SSL = False
-            clEmailEnvios.ResponderA = "consumidores@ainia.es"
-            GL_EmailIncidencias = "consumidores@ainia.es"
+        '    clEmailEnvios.Email = "consumidores@ainia.es"
+        '    clEmailEnvios.Usuario = "consumidores@ainia.es"
+        '    clEmailEnvios.SSL = False
+        '    clEmailEnvios.ResponderA = "consumidores@ainia.es"
+        '    GL_EmailIncidencias = "consumidores@ainia.es"
 
-            GL_NombreAMostrar = "ainia Consumer"
-        End If
+        '    GL_NombreAMostrar = "ainia Consumer"
+        'End If
+
+        clEmailEnvios.SSL = True
+        GL_EmailIncidencias = GL_EmailJoseCifre
+        clEmailEnvios.Puerto = 587
+        clEmailEnvios.Pass = "Ran97105"
+        clEmailEnvios.smtp = "smtp.office365.com"
+        clEmailEnvios.Email = "notificaciones@ainia.es"
+        clEmailEnvios.Usuario = "notificaciones@ainia.es"
+        clEmailEnvios.ResponderA = "consumidores@ainia.es"
 
 
 
-
+        GL_NombreAMostrar = "ainia Consumer"
 
 
     End Sub
