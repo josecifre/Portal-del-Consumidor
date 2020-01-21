@@ -3868,7 +3868,7 @@ Public Class wsAConsumer
                  ",Longitud ,  Latitud" &
                  ", CASE WHEN DATEDIFF (MINUTE, GETDATE(), (SELECT S.Fecha + ' ' + S.Hora FROM Sesiones S WHERE E.Contador = S.ContadorEstudio AND S.Numero = CEE.Sesion   )) < 30 THEN 'SI' ELSE 'NO' END AS CerradoPorTiempo " &
                  ", ISNULL((SELECT Enlace FROM ComunidadOnLineConsumidores ws WHERE ws.ContadorEstudio = E.Contador AND ws.ContadorConsumidor = " & IdUsuarioAccede & " ),'') as ComunidadOnLine " &
-                 ", (SELECT MAX(FechaInserta) FROM ConsumidorEstudioEstado) as UltimaInscripcion " &
+                 ", (SELECT MAX(FechaInserta) FROM ConsumidorEstudioEstado WHERE ContadorEstudio = E.Contador) as UltimaInscripcion " &
                  "   FROM XXXXXXXXXXX CEE INNER JOIN estudios E" &
                  "   ON CEE.ContadorEstudio = E.Contador" &
                  "   WHERE (ContadorConsumidor = " & IdUsuarioAccede & " OR (SELECT ContadorPadre FROM Consumidores C WHERE C.Contador = CEE.ContadorConsumidor) = " & IdUsuarioAccede & ")" &
@@ -3891,18 +3891,18 @@ Public Class wsAConsumer
 
                     If Not IsDBNull(dtr("UltimaInscripcion")) Then
                         Dim MinutosUltimaInscripcion As Integer
-                        MinutosUltimaInscripcion = DateDiff(DateInterval.Minute, Now, dtr("UltimaInscripcion"))
+                        MinutosUltimaInscripcion = DateDiff(DateInterval.Minute, dtr("UltimaInscripcion"), Now)
                         Dato.TextoUltimaFecha = "Ultima inscripción hace " & MinutosUltimaInscripcion & " minutos"
                         If MinutosUltimaInscripcion > 60 Then
-                            MinutosUltimaInscripcion = DateDiff(DateInterval.Hour, Now, dtr("UltimaInscripcion"))
+                            MinutosUltimaInscripcion = DateDiff(DateInterval.Hour, dtr("UltimaInscripcion"), Now)
                             Dato.TextoUltimaFecha = "Ultima inscripción hace " & MinutosUltimaInscripcion & " horas"
                         End If
                         If MinutosUltimaInscripcion > 1440 Then
-                            MinutosUltimaInscripcion = DateDiff(DateInterval.Day, Now, dtr("UltimaInscripcion"))
+                            MinutosUltimaInscripcion = DateDiff(DateInterval.Day, dtr("UltimaInscripcion"), Now)
                             Dato.TextoUltimaFecha = "Ultima inscripción hace " & MinutosUltimaInscripcion & " días"
                         End If
 
-                        Dato.TextoUltimaFecha = "Ultima inscripción hace 2 minutos"
+                        'Dato.TextoUltimaFecha = "Ultima inscripción hace 2 minutos"
                     Else
                         Dato.TextoUltimaFecha = ""
                     End If
@@ -3994,7 +3994,6 @@ Public Class wsAConsumer
                        ", CONVERT (BIT, (SELECT COUNT(*) FROM AudiosConsumidores WHERE IdAudio = A.Id AND IdConsumidor =  " & IdUsuarioAccede & " )) as Enviado " &
                        ", ISNULL( (SELECT Nombre FROM Productos WHERE Id = A.IdProducto),'') as Producto " &
                        " FROM Audios A WHERE IdEstudio = " & dtr("ContadorEstudio")
-                        EscribirEnControl("sel Audios: " & sel)
 
                         Dim bd2 As New BaseDatos
                         Dim dtr2 As SqlDataReader
@@ -4173,17 +4172,27 @@ Public Class wsAConsumer
             If clGenerales.Cuenta("Estudios", " WHERE Contador = " & ContadorEstudio & " AND FechaFinPublicacion IS NULL") = 0 Then
                 CampoDisponible = "0"
             Else
-                sel = "SELECT " & CampoABuscar & " FROM (" &
-                                                                       " SELECT  Contador, EdadInicial, EdadFinal, " &
-                                                                      " Hombres -(SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
-                                                                      " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'HOMBRE'  AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial " &
-                                                                      " AND CEE.Edad  <= R.EdadFinal) AS DisponibleHombres, " &
-                                                                      " Mujeres - (SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
-                                                                      " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'MUJER' AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial  AND" &
-                                                                      " CEE.Edad  <= R.EdadFinal) AS DisponibleMujeres " &
-                                                                      "  FROM RangosEdad R WHERE ContadorEstudio = " & ContadorEstudio & ") s" &
-                                                                      " WHERE EdadInicial <= " & Edad & " AND EdadFinal >= " & Edad
+                Dim Cuotas As Boolean = LlevaCuotas(ContadorEstudio)
 
+                If Cuotas Then
+                    sel = "SELECT CantidadFinal - Reclutados as Disponible FROM EstudiosCuotasTablaFinal WHERE Id = (SELECT IdTablaFinal FROM EstudiosCuotasConsumidoresTablaFinal WHERE IdEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor & ") "
+
+                Else
+                    sel = "SELECT " & CampoABuscar & " FROM (" &
+                                                                           " SELECT  Contador, EdadInicial, EdadFinal, " &
+                                                                          " Hombres -(SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
+                                                                          " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'HOMBRE'  AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial " &
+                                                                          " AND CEE.Edad  <= R.EdadFinal) AS DisponibleHombres, " &
+                                                                          " Mujeres - (SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
+                                                                          " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'MUJER' AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial  AND" &
+                                                                          " CEE.Edad  <= R.EdadFinal) AS DisponibleMujeres " &
+                                                                          "  FROM RangosEdad R WHERE ContadorEstudio = " & ContadorEstudio & ") s" &
+                                                                          " WHERE EdadInicial <= " & Edad & " AND EdadFinal >= " & Edad
+
+
+
+
+                End If
 
                 If bd.Execute(sel, False) > 0 Then
                     CampoDisponible = "Disponible"
@@ -4191,6 +4200,8 @@ Public Class wsAConsumer
                     CampoDisponible = "0"
                 End If
             End If
+
+            EscribirEnControl("SEL Estudio Detalla 1 " & sel)
 
             sel = "SELECT Sesion from ConsumidorEstudioEstado CEE WHERE CEE.ContadorConsumidor = " & ContadorConsumidor & " AND CEE.ContadorEstudio = " & ContadorEstudio & " and Estado = 'ACEPTADO'"
             Dim SesionInscrito As Integer = -2
@@ -4214,6 +4225,8 @@ Public Class wsAConsumer
                   " UNION ALL  " &
                   " SELECT  CONVERT(VARCHAR(50)," & ContadorEstudio & ") + '|' + CONVERT(VARCHAR(50)," & ContadorConsumidor & ") + '|-1|1' AS Clave ,  100 AS Sesiones, '20000101' as Fecha,  '' AS Hora, 100  as Disponible," & ContadorEstudio & " AS ContadorEstudio,-1 as EnReserva" &
                   " ORDER BY Numero "
+
+            EscribirEnControl("SEL Estudio Detalla 2 " & sel)
 
             '   EscribirEnControl("sel det est " & sel)
 
@@ -4556,6 +4569,10 @@ Public Class wsAConsumer
             dtr.Close()
             Dim DisponibleSesion As Integer = 100
 
+            Dim Cuotas As Boolean
+            sel = "SELECT Cuotas FROM Estudios WHERE Contador = " & ContadorEstudio
+            Cuotas = bd.Execute(sel, False, , False)
+
             If clGenerales.Cuenta("Estudios", " WHERE Contador = " & ContadorEstudio & " AND  FechaFinPublicacion IS NULL ") = 0 Then
                 clResul.Codigo = -2
                 clResul.Mensaje = "El estudio ya no está disponible cerrado"
@@ -4568,7 +4585,7 @@ Public Class wsAConsumer
                         clResul.Mensaje = "El estudio ya está cerrado"
                         Return clResul
                     Else
-                        If ObtenerDisponibleSesion(Edad, Sexo, ContadorEstudio, Sesion, ContadorConsumidor) <= 0 Then
+                        If ObtenerDisponibleSesion(Edad, Sexo, ContadorEstudio, Sesion, ContadorConsumidor, Cuotas) <= 0 Then
                             clResul.Codigo = -1
                             clResul.Mensaje = "La sesión seleccionada se encuentra completa"
                             Return clResul
@@ -4588,6 +4605,24 @@ Public Class wsAConsumer
                     sel = "INSERT INTO ConsumidorEstudioEstado(ContadorEstudio,ContadorConsumidor,Estado,Sesion,Observaciones,Edad,SMS,PagadoPorTransferencia,FechaPagoTransferencia,TipoInscripcion,FechaInscripcion,Sexo,FechaInserta) VALUES (" & ContadorEstudio & ", " & ContadorConsumidor & ",  'ACEPTADO'," & Sesion & ",''," & Edad & ",NULL,0,NULL,'" & TipoInscripcion & "',GETDATE(), '" & Sexo & "',GETDATE())"
                     bd.Execute(sel, , , False)
                 End If
+
+
+                If Cuotas Then
+                    sel = "SELECT IdTablaFinal FROM EstudiosCuotasConsumidoresTablaFinal WHERE IdEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor
+                    Dim IdTablaFinal As Integer
+                    IdTablaFinal = bd.Execute(sel, False, 0, False)
+                    sel = "UPDATE EstudiosCuotasTablaFinal SET Reclutados = Reclutados + 1   WHERE Id =  " & IdTablaFinal
+                    bd.Execute(sel, , , False)
+                End If
+
+
+                'Dim LlevaCuotas As Boolean
+                'sel = "SELECT Cuotas FROM Estudios WHERE Contador = " & ContadorEstudio
+                'LlevaCuotas = bd.Execute(sel, False,, False)
+                'If LlevaCuotas Then
+                '    sel = "UPDATE EstudiosCuotasConsumidoresTablaFinal SET Reclutados = Reclutados + 1   WHERE IdEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor
+                '    bd.Execute(sel, , , False)
+                'End If
 
 
                 '13/7/19
@@ -4653,6 +4688,25 @@ Public Class wsAConsumer
                 bd.Execute(sel,,, False)
 
                 If SesionAntes > 0 Then
+                    'Mirar si hay que avisar a reservas
+
+
+                    Dim DisponibleDespuesEliminar As Integer
+                    DisponibleDespuesEliminar = ObtenerDisponiblePorSesion(ContadorEstudio, SesionAntes)
+
+                    If DisponibleDespuesEliminar = 1 Then
+                        InsertarReservasEnviarAvisosSesion(ContadorEstudio, SesionAntes, Cuotas, "CANCELACION CONSUMIDOR")
+                    End If
+
+
+                    If Cuotas Then
+                        sel = "SELECT IdTablaFinal FROM EstudiosCuotasConsumidoresTablaFinal WHERE IdEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor
+                        Dim IdTablaFinal As Integer
+                        IdTablaFinal = bd.Execute(sel, False, 0, False)
+                        sel = "UPDATE EstudiosCuotasTablaFinal SET Reclutados = Reclutados - 1   WHERE Id   =  " & IdTablaFinal
+                        bd.Execute(sel, , , False)
+                    End If
+
 
                     Dim CodigoSig As String
                     sel = "SELECT CodigoSIG FROM Estudios WHERE Contador = " & ContadorEstudio
@@ -4663,6 +4717,8 @@ Public Class wsAConsumer
 
                     Dim Mensaje As String
                     Mensaje = "El consumidor " & NombreConsmidor & " estaba apuntado para la sesión " & SesionAntes & " del estudio " & CodigoSig & ". Acaba de indicar que no asistirá"
+
+
 
                     EnviarCorreoConCuentaConfigurada("", "catas@ainia.es", "", Asunto, Mensaje, "ainia Consumer")
                 End If
@@ -4734,6 +4790,7 @@ Public Class wsAConsumer
 
                 If Sesion = -1 Then
                     clResul.Mensaje = "Inscripción cancelada correctamente"
+
                 Else
                     clResul.Mensaje = "Inscripción realizada correctamente"
 
@@ -4770,7 +4827,47 @@ Public Class wsAConsumer
 
     End Function
 
-    Private Function ObtenerDisponibleSesion(Edad As Integer, Sexo As String, ContadorEstudio As Integer, Sesion As Integer, ContadorConsumidor As Integer) As Integer
+    Private Function LlevaCuotas(ContadorEstudio As Integer) As Boolean
+
+        Dim bd As New BaseDatos
+        Dim Sel As String
+        Dim Cuotas As Boolean
+        Sel = "SELECT Cuotas FROM Estudios WHERE Contador = " & ContadorEstudio
+        Cuotas = bd.Execute(Sel, False,, False)
+
+        Return Cuotas
+    End Function
+
+    Private Sub InsertarReservasEnviarAvisosSesion(ContadorEstudio As Integer, Sesion As Integer, Cuotas As Boolean, Motivo As String)
+        Dim Sel As String
+        Dim bd As New BaseDatos
+        Sel = "INSERT INTO ReservasEnviarAvisosSesion (ContadorEstudio, Sesion, Aleatorio, Fecha, Motivo, EstudioCuotas) VALUES (" &
+                  ContadorEstudio &
+                  ", '" & Sesion & "'" &
+                  ", '', GETDATE()" &
+                  ", '" & pf_ReplaceComillas(Motivo) & "'" &
+                  ", " & pf_ReplaceTrueFalse(Cuotas) &
+                  ")"
+        bd.Execute(Sel)
+    End Sub
+
+    Private Function ObtenerDisponiblePorSesion(ContadorEstudio As Integer, Sesion As Integer) As Integer
+
+        Dim Sel As String
+        Dim bd As New BaseDatos
+        Sel = "SELECT NumeroDeConsumidores - (SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE" &
+                " WHERE S.Numero = CEE.Sesion AND CEE.ContadorEstudio = S.ContadorEstudio " &
+                " AND Estado = 'ACEPTADO') as Disponible " &
+                " FROM Sesiones S " &
+                " WHERE ContadorEstudio = " & ContadorEstudio & " AND Numero = '" & Sesion & "'"
+
+        Dim DisponiblePorSesion As Integer
+        DisponiblePorSesion = bd.Execute(Sel, False, 0)
+
+        Return DisponiblePorSesion
+
+    End Function
+    Private Function ObtenerDisponibleSesion(Edad As Integer, Sexo As String, ContadorEstudio As Integer, Sesion As Integer, ContadorConsumidor As Integer, Cuotas As Boolean) As Integer
 
 
 
@@ -4791,27 +4888,32 @@ Public Class wsAConsumer
         End If
 
         Dim CampoDisponible As String
-        '    Sel = "SELECT " & CampoABuscar & " FROM webrangosedad WHERE EdadInicial <= " & Edad & " AND EdadFinal >= " & Edad & " AND ContadorEstudio = " & ContadorEstudio
+
+        If Cuotas Then
+            Sel = "SELECT CantidadFinal - Reclutados as Disponible FROM EstudiosCuotasTablaFinal WHERE Id = (SELECT IdTablaFinal FROM EstudiosCuotasConsumidoresTablaFinal WHERE IdEstudio = " & ContadorEstudio & " AND ContadorConsumidor = " & ContadorConsumidor & ") "
 
 
-        Sel = "SELECT " & CampoABuscar & " FROM (" &
-                                                     " SELECT  Contador, EdadInicial, EdadFinal, " &
-                                                    " Hombres -(SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
-                                                    " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'HOMBRE'  AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial " &
-                                                    " AND CEE.Edad  <= R.EdadFinal) AS DisponibleHombres, " &
-                                                    " Mujeres - (SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
-                                                    " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'MUJER' AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial  AND" &
-                                                    " CEE.Edad  <= R.EdadFinal) AS DisponibleMujeres " &
-                                                    "  FROM RangosEdad R WHERE ContadorEstudio = " & ContadorEstudio & ") s" &
-                                                    " WHERE EdadInicial <= " & Edad & " AND EdadFinal >= " & Edad
+        Else
+            Sel = "SELECT " & CampoABuscar & " FROM (" &
+                                             " SELECT  Contador, EdadInicial, EdadFinal, " &
+                                            " Hombres -(SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
+                                            " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'HOMBRE'  AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial " &
+                                            " AND CEE.Edad  <= R.EdadFinal) AS DisponibleHombres, " &
+                                            " Mujeres - (SELECT COUNT(*) FROM ConsumidorEstudioEstado CEE " &
+                                            " WHERE CEE.ContadorConsumidor <> " & ContadorConsumidor & " AND CEE.ContadorEstudio = R.ContadorEstudio AND CEE.Sexo = 'MUJER' AND Estado = 'ACEPTADO' AND CEE.Edad  >= R.EdadInicial  AND" &
+                                            " CEE.Edad  <= R.EdadFinal) AS DisponibleMujeres " &
+                                            "  FROM RangosEdad R WHERE ContadorEstudio = " & ContadorEstudio & ") s" &
+                                            " WHERE EdadInicial <= " & Edad & " AND EdadFinal >= " & Edad
 
+
+
+        End If
 
         If bd.Execute(Sel, False) > 0 Then
             CampoDisponible = "Disponible"
         Else
             CampoDisponible = "0"
         End If
-
 
         Sel = "Select   " & CampoDisponible & "  as Disponible from " &
         " (SELECT   " &
